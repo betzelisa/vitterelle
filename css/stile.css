@@ -553,8 +553,8 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   border-top: 1px solid var(--filo);
 }
 /* Ogni numero ha sotto una tinta diversa della palette. */
-.conti li:nth-child(2) { --velatura: var(--perla); }
-.conti li:nth-child(3) { --velatura: var(--miele); }
+.conti li:nth-child(2) { --velatura: var(--miele); }
+.conti li:nth-child(3) { --velatura: var(--perla); }
 .conti li { display: flex; align-items: center; gap: .875rem; }
 .conto {
   position: relative;
@@ -579,7 +579,10 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
 }
 .conto::before { background: var(--velatura); transform: translate(.25rem, .28rem); }
 .conto::after { border: var(--tratto) solid var(--marrone); }
+.conto--stretto { font-size: 1.125rem; font-weight: 400; letter-spacing: -.01em; }
 .conto__voce { font-size: .9375rem; line-height: 1.3; }
+a.conto__voce { text-decoration-color: var(--filo-forte); }
+a.conto__voce:hover { text-decoration-color: currentColor; }
 
 /* ───────── La casa ───────── */
 
@@ -660,26 +663,6 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   font-size: .9375rem;
   line-height: 1.45;
 }
-
-/* Distintivo dell'apertura: rimanda alla sezione sull'accessibilità. */
-.distintivo {
-  display: flex;
-  align-items: center;
-  gap: .875rem;
-  min-height: 3rem;
-  text-decoration: none;
-}
-.distintivo span { font-size: .9375rem; line-height: 1.35; color: var(--marrone-tenue); }
-.distintivo b {
-  display: block;
-  font-size: 1.0625rem;
-  color: var(--marrone);
-  text-decoration: underline;
-  text-decoration-thickness: var(--tratto);
-  text-decoration-color: var(--filo-forte);
-  text-underline-offset: .3em;
-}
-.distintivo:hover b { text-decoration-color: currentColor; }
 
 .riquadro--intero { --velatura: var(--miele); margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .riquadro--intero .riquadro__carta {
