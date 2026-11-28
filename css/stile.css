@@ -614,7 +614,9 @@ a.conto__voce:hover { text-decoration-color: currentColor; }
 /* ───────── Le stanze ───────── */
 
 .stanze { display: grid; gap: 3.5rem clamp(1.75rem, 3.5vw, 2.75rem); }
-.stanza { display: grid; align-content: start; justify-items: start; gap: 1.125rem; }
+/* Il collegamento resta in fondo alla scheda, così i tre sono allineati anche se le righe cambiano. */
+.stanza { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: 1.125rem; }
+.stanza .scheda { align-self: start; }
 .stanza .foto { width: 100%; margin-bottom: .875rem; }
 
 /* Scheda: voce, puntini, valore. Come un listino. */

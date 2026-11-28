@@ -44,7 +44,7 @@ o su WhatsApp. Indirizzo e numero sono in cima alla sezione 4 di `js/sito.js`.
 
 Nel codice sono segnati con `DA VERIFICARE` o `DA COMPLETARE`:
 
-- letti e dotazioni della stanza con due letti e della seconda matrimoniale;
+- "vista sul giardino" nella scheda della seconda matrimoniale;
 - chi accoglie gli ospiti;
 - come sono divisi i due bagni tra le stanze;
 - che il numero di telefono risponda su WhatsApp;
