@@ -23,8 +23,8 @@ va ridotto alla sola foto:
     python3 strumenti/ritaglia-schermate.py schermata.png assets/foto/originali/NOME.jpg
 
   villa                   tonda, in apertura
-  salone, salotto, cucina, giardino                                    La casa
-  facciata, villa-giardino, gazebo, portico, salone-2, bagno           galleria
+  salone, cucina, giardino                                             La casa
+  facciata, villa-giardino, gazebo, portico, salotto, bagno            galleria
   rampa                   Accessibilità
   stanza-terrazzo, stanza-due-letti, stanza-matrimoniale               Le stanze
   colazione               La colazione

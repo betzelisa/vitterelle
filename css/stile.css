@@ -587,14 +587,18 @@ a.conto__voce:hover { text-decoration-color: currentColor; }
 /* ───────── La casa ───────── */
 
 .casa__griglia { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+/* Tre foto appoggiate, non in griglia: misure e altezze diverse, sfalsate. */
 .casa__foto {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: start;
-  gap: 1.75rem clamp(1.25rem, 3vw, 2rem);
+  gap: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2rem);
 }
-.casa__foto .foto { --scarto-foto: .5rem; }
-.casa__foto figcaption { margin-top: 1rem; }
+.casa__foto .foto:nth-child(1) { grid-area: 1 / 1; }
+.casa__foto .foto:nth-child(2) { grid-area: 1 / 2 / span 2; margin-top: clamp(2.5rem, 7vw, 5rem); }
+.casa__foto .foto:nth-child(3) { grid-area: 2 / 1; width: 76%; justify-self: end; margin-right: .5rem; }
+.casa__foto .foto:nth-child(3) { --scarto-foto: .5rem; }
+.casa__foto figcaption { margin-top: 1.125rem; }
 
 #casa .sottotitolo { margin-top: clamp(3.5rem, 7vw, 5rem); }
 
@@ -931,6 +935,7 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   .fascia-conti { padding-top: 0; }
   .conti { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .casa__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .casa__foto .foto:nth-child(3) { margin-right: -8%; }
   .stanze { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .galleria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 3vw, 2.25rem); }
   .riquadro--intero .riquadro__carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 2.5rem; }
