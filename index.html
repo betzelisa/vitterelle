@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Vitterelle · Bed &amp; Breakfast a Ciano di Zocca</title>
-<meta name="description" content="Tre stanze in una villa tra le prime colline modenesi, a Ciano di Zocca. Salone, cucina, giardino e terrazza per gli ospiti. Colazione compresa.">
+<meta name="description" content="Tre stanze in una villa tra le prime colline modenesi, a Ciano di Zocca. La casa e ogni stanza sono accessibili in carrozzina. Colazione compresa.">
 <meta name="theme-color" content="#F8F4EC">
 <meta property="og:title" content="Le Vitterelle · Bed &amp; Breakfast">
-<meta property="og:description" content="Tre stanze in una villa tra le prime colline modenesi, a Ciano di Zocca.">
+<meta property="og:description" content="Tre stanze in una villa tra le prime colline modenesi, a Ciano di Zocca. Accessibile in carrozzina.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:image" content="assets/icone/anteprima-social.png">
@@ -32,7 +32,10 @@
     "addressRegion": "MO",
     "addressCountry": "IT"
   },
-  "numberOfRooms": 3
+  "numberOfRooms": 3,
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Accessibile in carrozzina", "value": true }
+  ]
 }
 </script>
 </head>
@@ -87,6 +90,10 @@
       <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><path d="M7 11h34v22H23l-9 8v-8H7z"/></g>
       <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h34v22H23l-9 8v-8H7z"/><path d="M14 19h20M14 25h12"/></g>
     </symbol>
+    <symbol id="i-carrozzina" viewBox="0 0 48 48">
+      <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><circle cx="21" cy="31" r="11"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="8" r="3.5"/><path d="M19 13.5V26h11l5.5 11.5M19 19.5h9"/><path d="M14.7 22A11 11 0 1 0 31 35.6"/></g>
+    </symbol>
     <symbol id="i-telefono" viewBox="0 0 24 24">
       <path d="M6.5 3.5h3l1.5 4-2 1.6a10.5 10.5 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2 2A14.5 14.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
@@ -112,6 +119,7 @@
     <div class="fianco__menu" id="menu">
       <nav aria-label="Sezioni della pagina">
         <ul class="indice">
+          <li><a href="#accessibilita">Accessibilità</a></li>
           <li><a href="#casa">La casa</a></li>
           <li><a href="#stanze">Le stanze</a></li>
           <li><a href="#colazione">La colazione</a></li>
@@ -136,7 +144,7 @@
       <div class="striscia">
         <div class="dentro">
           <p class="occhiello">Bed &amp; Breakfast · Ciano di Zocca, Modena</p>
-          <p class="striscia__lato">Colazione compresa · Parcheggio gratuito</p>
+          <p class="striscia__lato">Accessibile in carrozzina · Colazione compresa · Parcheggio gratuito</p>
         </div>
       </div>
       <div class="dentro">
@@ -144,6 +152,10 @@
           <div class="apertura__testo">
             <h1><b>Tre stanze</b> in una villa, tra le prime colline modenesi.</h1>
             <p class="attacco">Un appartamento per gli ospiti, con il salone, la cucina, il giardino e la terrazza. Al mattino vi aspetta la colazione.</p>
+            <a class="distintivo" href="#accessibilita">
+              <svg class="icona" aria-hidden="true"><use href="#i-carrozzina"/></svg>
+              <span><b>Accessibile in carrozzina</b>la casa e ognuna delle tre stanze</span>
+            </a>
             <div class="azioni">
               <a class="pulsante" href="#richiesta">Chiedi disponibilità</a>
               <a class="rimando" href="#stanze">Guarda le stanze <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
@@ -173,6 +185,40 @@
         </ul>
       </div>
     </div>
+
+    <!-- ───────── Accessibilità ───────── -->
+    <section class="fascia" id="accessibilita" data-sezione>
+      <div class="dentro">
+        <div class="riquadro riquadro--accesso">
+          <div class="riquadro__carta">
+            <div class="accesso__testo">
+              <header class="titolo">
+                <p class="occhiello">Accessibilità</p>
+                <h2>Tutta la casa è accessibile in carrozzina.</h2>
+              </header>
+              <div class="prosa">
+                <p>Si entra dalla rampa. Dentro, il salone, la cucina e ognuna delle tre stanze si raggiungono e si usano in carrozzina.</p>
+              </div>
+              <dl class="scheda">
+                <div><dt>Ingresso</dt><dd>dalla rampa</dd></div>
+                <div><dt>Salone e cucina</dt><dd>accessibili</dd></div>
+                <div><dt>Le tre stanze</dt><dd>tutte accessibili</dd></div>
+              </dl>
+              <!-- DA COMPLETARE: misure delle porte e dotazioni dei bagni, se disponibili -->
+              <p class="accesso__nota"><svg class="icona" aria-hidden="true"><use href="#i-carrozzina"/></svg><span>Vi servono le misure delle porte o altri dettagli? Scrivetelo nella <a href="#richiesta">richiesta</a>: vi rispondiamo prima che prenotiate.</span></p>
+            </div>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/rampa.jpg" srcset="assets/foto/rampa-800.jpg 800w, assets/foto/rampa.jpg 1400w" sizes="(min-width: 45rem) 34vw, 82vw" alt="La rampa con il corrimano che porta all’ingresso della villa" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>La rampa che porta all’ingresso</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ───────── La casa ───────── -->
     <section class="fascia" id="casa" data-sezione>
@@ -311,6 +357,7 @@
               <div><dt>Letto</dt><dd>matrimoniale</dd></div>
               <div><dt>Ospiti</dt><dd>2</dd></div>
               <div><dt>In più</dt><dd>terrazzo privato</dd></div>
+              <div><dt>In carrozzina</dt><dd>accessibile</dd></div>
             </dl>
             <a class="rimando" href="#richiesta" data-scegli="terrazzo">Chiedi per questa stanza <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
           </li>
@@ -327,6 +374,7 @@
               <div><dt>Letti</dt><dd>due singoli</dd></div>
               <div><dt>Ospiti</dt><dd>2</dd></div>
               <div><dt>In più</dt><dd>accesso alla terrazza</dd></div>
+              <div><dt>In carrozzina</dt><dd>accessibile</dd></div>
             </dl>
             <a class="rimando" href="#richiesta" data-scegli="due-letti">Chiedi per questa stanza <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
           </li>
@@ -343,6 +391,7 @@
               <div><dt>Letto</dt><dd>matrimoniale</dd></div>
               <div><dt>Ospiti</dt><dd>2</dd></div>
               <div><dt>In più</dt><dd>vista sul giardino</dd></div>
+              <div><dt>In carrozzina</dt><dd>accessibile</dd></div>
             </dl>
             <a class="rimando" href="#richiesta" data-scegli="matrimoniale">Chiedi per questa stanza <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
           </li>
@@ -355,7 +404,7 @@
               <h3>Le tre stanze, i due bagni, la cucina e il salone riservati a voi.</h3>
             </div>
             <div class="riquadro__lato">
-              <p>Per una famiglia o un gruppo di amici, fino a cinque persone. Nessun altro ospite in casa.</p>
+              <p>Per una famiglia o un gruppo di amici, fino a cinque persone. Nessun altro ospite in casa, e tutto accessibile in carrozzina.</p>
               <a class="pulsante" href="#richiesta" data-scegli="appartamento">Chiedi per tutta la casa</a>
             </div>
           </div>
@@ -473,6 +522,13 @@
                 <span class="contatore__nota" id="ospiti-nota">al massimo 2 in questa stanza</span>
               </div>
             </div>
+
+            <fieldset class="campo">
+              <legend>Accessibilità</legend>
+              <div class="scelte">
+                <label class="scelta"><input type="checkbox" id="carrozzina" name="carrozzina"><span>Viaggiamo con una carrozzina</span></label>
+              </div>
+            </fieldset>
 
             <div class="campo">
               <label for="nome">Il vostro nome</label>

@@ -18,6 +18,7 @@ punto da tenere al centro) e rilanciatelo. Per una correzione più o meno
 marcata, i valori sono subito sotto l'elenco.
 
   villa                   tonda, in apertura
+  rampa                   Accessibilità
   salone, salotto         La casa
   facciata, giardino, salone-2, cucina, bagno, stanza-matrimoniale-2   galleria
   stanza-terrazzo, stanza-due-letti, stanza-matrimoniale               Le stanze

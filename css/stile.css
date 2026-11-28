@@ -638,6 +638,49 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   border: var(--tratto) solid var(--marrone);
   background: var(--avorio);
 }
+/* Accessibilità: l'unica sezione incorniciata per intero, perché si noti. */
+.riquadro--accesso { --velatura: var(--miele); }
+.riquadro--accesso .riquadro__carta {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.riquadro--accesso .titolo { margin-bottom: 1.5rem; }
+.riquadro--accesso .scheda { max-width: 26rem; margin-top: 1.5rem; }
+.riquadro--accesso .foto { --velatura: var(--lino); margin-right: .625rem; }
+.accesso__nota {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--filo);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+
+/* Distintivo dell'apertura: rimanda alla sezione sull'accessibilità. */
+.distintivo {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  min-height: 3rem;
+  text-decoration: none;
+}
+.distintivo span { font-size: .9375rem; line-height: 1.35; color: var(--marrone-tenue); }
+.distintivo b {
+  display: block;
+  font-size: 1.0625rem;
+  color: var(--marrone);
+  text-decoration: underline;
+  text-decoration-thickness: var(--tratto);
+  text-decoration-color: var(--filo-forte);
+  text-underline-offset: .3em;
+}
+.distintivo:hover b { text-decoration-color: currentColor; }
+
 .riquadro--intero { --velatura: var(--miele); margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .riquadro--intero .riquadro__carta {
   display: grid;
@@ -907,6 +950,7 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   .stanze { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .galleria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 3vw, 2.25rem); }
   .riquadro--intero .riquadro__carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 2.5rem; }
+  .riquadro--accesso .riquadro__carta { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .colazione { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .dove__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .luoghi div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }

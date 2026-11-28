@@ -26,6 +26,9 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
 - **Fotografie**: tutte con la stessa correzione leggera; toccandole si aprono grandi.
 - **Telefono**: barra delle azioni in basso (richiesta e chiamata), stanze da sfogliare
   di lato, aree da toccare di almeno 44 px.
+- **Accessibilità in carrozzina**: è il punto su cui la casa si distingue. Ha un richiamo
+  in apertura, una sezione sua subito dopo, una riga in ogni scheda delle stanze e una
+  scelta nel modulo di richiesta.
 - **Movimento**: nessuna animazione di scorrimento. L'unico movimento è la tinta che
   va a registro al passaggio del puntatore.
 - **Brand**: palette Lino, Bellota Text, timbro mai sotto i 160 px, simbolo mai sotto i 48.
@@ -45,4 +48,5 @@ Nel codice sono segnati con `DA VERIFICARE` o `DA COMPLETARE`:
 - distanze dei luoghi nei dintorni;
 - che il numero di telefono risponda su WhatsApp;
 - collegamento ad Airbnb;
+- dettagli di accessibilità (misure delle porte, dotazioni dei bagni), se si vogliono indicare;
 - CIN nel piede della pagina.

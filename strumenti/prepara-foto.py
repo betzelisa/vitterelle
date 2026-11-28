@@ -21,6 +21,7 @@ USCITA = RADICE / "assets" / "foto"
 FOTO = {
     "villa": ("IMG_0282.jpg", 1 / 1, 0.27, 0.44, 1200, 1.22),
     "colline": ("IMG_0282.jpg", 16 / 9, 0.50, 0.50, 1600),
+    "rampa": ("IMG_0281.jpg", 4 / 3, 0.42, 0.50, 1400),
     "salone": ("IMG_0274.jpg", 3 / 2, 0.50, 0.50, 1400),
     "salotto": ("IMG_0271.jpg", 4 / 5, 0.50, 0.55, 1300),
     "stanza-terrazzo": ("IMG_0279.jpg", 4 / 3, 0.52, 0.50, 1400),

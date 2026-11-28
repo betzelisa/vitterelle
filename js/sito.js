@@ -117,6 +117,7 @@
     partenza: uno('#partenza'),
     nome: uno('#nome'),
     note: uno('#note'),
+    carrozzina: uno('#carrozzina'),
     ospiti: uno('#ospiti'),
     meno: uno('#ospiti-meno'),
     piu: uno('#ospiti-piu'),
@@ -189,6 +190,7 @@
       `Partenza: ${partenza ? inParole.format(partenza) : 'da scegliere'}${notti > 0 ? ` (${notti}\u00a0${notti === 1 ? 'notte' : 'notti'})` : ''}`,
       `Ospiti: ${ospiti}`,
     ];
+    if (campo.carrozzina.checked) righe.push('Viaggiamo con una carrozzina.');
     if (note) righe.push(`Note: ${note}`);
     righe.push('', nome ? `Grazie, ${nome}` : 'Grazie');
     const testo = righe.join('\n');
