@@ -6,7 +6,7 @@ Uso:  python3 strumenti/prepara-foto.py
 Per ogni foto: toglie il bordo arrotondato degli screenshot, ritaglia nel
 formato giusto, ridimensiona e applica la stessa correzione leggera, così
 foto scattate in momenti e con luci diverse stanno bene insieme e accanto
-alla palette Lino. Scrive due misure: <nome>.jpg e <nome>-800.jpg.
+alla palette Lino. Scrive due misure, <nome> e <nome>-800, in JPG e in WebP.
 """
 from pathlib import Path
 
@@ -35,6 +35,8 @@ FOTO = {
     "gazebo": ("IMG_0278.jpg", 4 / 3, 0.50, 0.50, 1400),
     "portico": ("IMG_0279.jpg", 4 / 3, 0.52, 0.50, 1400),
     "bagno": ("IMG_0269.jpg", 4 / 3, 0.50, 0.50, 1400),
+    # anteprima del sito quando il collegamento viene condiviso (1200 x 630)
+    "condivisione": ("IMG_0282.jpg", 1200 / 630, 0.50, 0.50, 1200),
 }
 
 BORDO = 0.03                      # quota tolta su ogni lato (angoli arrotondati)
@@ -97,6 +99,9 @@ def main():
         im.save(USCITA / f"{nome}.jpg", quality=82, optimize=True, progressive=True)
         piccola = im.resize((800, round(800 * im.height / im.width)), Image.LANCZOS) if im.width > 800 else im
         piccola.save(USCITA / f"{nome}-800.jpg", quality=80, optimize=True, progressive=True)
+        # WebP: stessa foto, più leggera; i browser che non lo leggono usano il JPG.
+        im.save(USCITA / f"{nome}.webp", quality=80, method=6)
+        piccola.save(USCITA / f"{nome}-800.webp", quality=78, method=6)
         peso = (USCITA / f"{nome}.jpg").stat().st_size // 1024
         print(f"{nome:24} {im.width}x{im.height}  {peso:4} KB  luce x{gamma:.2f}  saturazione x{fattore:.2f}")
 

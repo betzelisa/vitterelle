@@ -14,6 +14,8 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
     assets/foto/        le fotografie pronte; in originali/ quelle di partenza
     strumenti/          prepara-foto.py: ritaglia e uniforma le fotografie
                         ritaglia-schermate.py: toglie bordi e scritte da una schermata
+                        imposta-dominio.py: scrive nel sito l'indirizzo definitivo
+    robots.txt          indicazioni per i motori di ricerca
 
 ## Scelte di progetto
 
@@ -34,6 +36,22 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
 - **Movimento**: nessuna animazione di scorrimento. L'unico movimento è la tinta che
   va a registro al passaggio del puntatore.
 - **Brand**: palette Lino, Bellota Text, timbro mai sotto i 160 px, simbolo mai sotto i 48.
+
+## Motori di ricerca
+
+- Titolo e descrizione della pagina puntano su: bed & breakfast, Zocca, Modena e Bologna,
+  accessibile in sedia a rotelle.
+- Dati strutturati (schema.org, tipo BedAndBreakfast) con indirizzo, contatti, lingue e servizi.
+- Fotografie in WebP con il JPG di riserva, in due misure; la foto d'apertura ha la precedenza.
+- `assets/foto/condivisione.jpg` è l'anteprima quando il collegamento viene condiviso.
+- `robots.txt` esclude gli originali delle foto e gli strumenti.
+
+**Quando si conosce il dominio**, lanciare una volta:
+
+    python3 strumenti/imposta-dominio.py https://www.esempio.it
+
+Scrive l'indirizzo canonico, l'immagine delle condivisioni con l'indirizzo completo,
+i dati strutturati e `sitemap.xml`.
 
 ## Modulo di richiesta
 

@@ -3,18 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Vitterelle · Bed &amp; Breakfast a Ciano di Zocca</title>
-<meta name="description" content="Tre stanze in una villa tra le prime colline modenesi, a Ciano di Zocca. La casa e ogni stanza sono accessibili in sedia a rotelle. Colazione compresa.">
+<title>Le Vitterelle · Bed &amp; Breakfast a Zocca, tra Modena e Bologna</title>
+<meta name="description" content="Bed &amp; breakfast a Ciano di Zocca, tra Modena e Bologna. Tre stanze in villa accessibili in sedia a rotelle, giardino, parcheggio, colazione. Animali ammessi.">
 <meta name="theme-color" content="#F8F4EC">
-<meta property="og:title" content="Le Vitterelle · Bed &amp; Breakfast">
-<meta property="og:description" content="Tre stanze in una villa tra le prime colline modenesi, a Ciano di Zocca. Accessibile in sedia a rotelle.">
+<meta property="og:site_name" content="Le Vitterelle">
+<meta property="og:title" content="Le Vitterelle · Bed &amp; Breakfast a Zocca, tra Modena e Bologna">
+<meta property="og:description" content="Tre stanze in una villa sulle colline modenesi, accessibili in sedia a rotelle. Giardino, parcheggio e colazione compresa.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="assets/icone/anteprima-social.png">
+<meta property="og:image" content="assets/foto/condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La villa de Le Vitterelle, con le colline sullo sfondo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- dominio:inizio (righe scritte da strumenti/imposta-dominio.py) -->
+<!-- dominio:fine -->
 <link rel="icon" href="assets/icone/favicon.ico" sizes="any">
 <link rel="icon" href="assets/icone/icona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icone/icona_180px.png">
 <link rel="preload" href="assets/font/bellota-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/foto/villa.webp" imagesrcset="assets/foto/villa-800.webp 800w, assets/foto/villa.webp 989w" imagesizes="(min-width: 45rem) 25rem, 80vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/stile.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -22,6 +30,7 @@
   "@context": "https://schema.org",
   "@type": "BedAndBreakfast",
   "name": "Le Vitterelle",
+  "description": "Bed & breakfast a Ciano di Zocca, sulle colline tra Modena e Bologna: tre stanze in una villa con giardino, accessibili in sedia a rotelle. Colazione compresa.",
   "telephone": "+39 338 150 5566",
   "email": "levitterelle@gmail.com",
   "address": {
@@ -32,12 +41,20 @@
     "addressRegion": "MO",
     "addressCountry": "IT"
   },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Le+Vitterelle+Via+Ciano+4430+Zocca+MO",
   "numberOfRooms": 3,
   "petsAllowed": true,
+  "availableLanguage": ["it", "de", "ru"],
   "amenityFeature": [
     { "@type": "LocationFeatureSpecification", "name": "Accessibile in sedia a rotelle", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Ascensore", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito", "value": true }
+    { "@type": "LocationFeatureSpecification", "name": "Colazione compresa", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Giardino", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Terrazza", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Cucina a disposizione degli ospiti", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Animali ammessi", "value": true }
   ]
 }
 </script>
@@ -179,7 +196,10 @@
           <figure class="foto foto--oblo" style="--formato:1/1">
             <span class="foto__lastra">
               <span class="foto__vista">
-                <img src="assets/foto/villa.jpg" srcset="assets/foto/villa-800.jpg 800w, assets/foto/villa.jpg 989w" sizes="(min-width: 45rem) 25rem, 80vw" alt="La villa de Le Vitterelle vista dal cancello" width="989" height="989">
+                <picture>
+                  <source type="image/webp" srcset="assets/foto/villa-800.webp 800w, assets/foto/villa.webp 989w" sizes="(min-width: 45rem) 25rem, 80vw">
+                  <img src="assets/foto/villa.jpg" srcset="assets/foto/villa-800.jpg 800w, assets/foto/villa.jpg 989w" sizes="(min-width: 45rem) 25rem, 80vw" alt="La villa del bed &amp; breakfast Le Vitterelle a Ciano di Zocca, vista dal cancello" width="989" height="989" fetchpriority="high">
+                </picture>
               </span>
             </span>
           </figure>
@@ -210,7 +230,7 @@
 
         <div class="casa__griglia">
           <div class="prosa">
-            <p>Le Vitterelle è a Ciano, una frazione di Zocca, tra Bologna e Modena: una zona tranquilla e silenziosa delle Terre di Castelli. Le stanze sono in un appartamento luminoso all’interno della villa, circondata da un ampio giardino.</p>
+            <p>Le Vitterelle è un bed &amp; breakfast a Ciano, frazione di Zocca, sulle colline tra Bologna e Modena: una zona tranquilla e silenziosa delle Terre di Castelli. Le stanze sono in un appartamento luminoso all’interno della villa, circondata da un ampio giardino.</p>
             <p>Oltre alla vostra stanza avete a disposizione il salone, con l’angolo relax e una grande tavola, la cucina attrezzata, la terrazza con vista sulle colline e il giardino. Lenzuola e asciugamani li trovate già in camera.</p>
             <!-- DA VERIFICARE: nome di chi accoglie -->
             <p>Vi accoglie Elena. In casa si parla italiano, tedesco e russo.</p>
@@ -219,7 +239,10 @@
             <figure class="foto" style="--formato:3/2">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/salone.jpg" srcset="assets/foto/salone-800.jpg 800w, assets/foto/salone.jpg 1400w" sizes="(min-width: 45rem) 32vw, 54vw" alt="Il salone con la grande tavola e la porta sulla terrazza" width="1400" height="934" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/salone-800.webp 800w, assets/foto/salone.webp 1400w" sizes="(min-width: 45rem) 32vw, 54vw">
+                    <img src="assets/foto/salone.jpg" srcset="assets/foto/salone-800.jpg 800w, assets/foto/salone.jpg 1400w" sizes="(min-width: 45rem) 32vw, 54vw" alt="Il salone con la grande tavola e la porta sulla terrazza" width="1400" height="934" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>Il salone</figcaption>
@@ -227,7 +250,10 @@
             <figure class="foto" style="--formato:4/5">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/cucina.jpg" srcset="assets/foto/cucina-800.jpg 800w, assets/foto/cucina.jpg 1040w" sizes="(min-width: 45rem) 22vw, 38vw" alt="La cucina, con il piano cottura e il carrello della colazione" width="1040" height="1300" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/cucina-800.webp 800w, assets/foto/cucina.webp 1040w" sizes="(min-width: 45rem) 22vw, 38vw">
+                    <img src="assets/foto/cucina.jpg" srcset="assets/foto/cucina-800.jpg 800w, assets/foto/cucina.jpg 1040w" sizes="(min-width: 45rem) 22vw, 38vw" alt="La cucina, con il piano cottura e il carrello della colazione" width="1040" height="1300" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>La cucina</figcaption>
@@ -235,7 +261,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/giardino.jpg" srcset="assets/foto/giardino-800.jpg 800w, assets/foto/giardino.jpg 1400w" sizes="(min-width: 45rem) 24vw, 42vw" alt="Il giardino visto dall’alto, con le colline sullo sfondo" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/giardino-800.webp 800w, assets/foto/giardino.webp 1400w" sizes="(min-width: 45rem) 24vw, 42vw">
+                    <img src="assets/foto/giardino.jpg" srcset="assets/foto/giardino-800.jpg 800w, assets/foto/giardino.jpg 1400w" sizes="(min-width: 45rem) 24vw, 42vw" alt="Il giardino visto dall’alto, con le colline sullo sfondo" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>Il giardino</figcaption>
@@ -265,7 +294,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/facciata.jpg" srcset="assets/foto/facciata-800.jpg 800w, assets/foto/facciata.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La facciata della villa sul giardino" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/facciata-800.webp 800w, assets/foto/facciata.webp 1400w" sizes="(min-width: 45rem) 28vw, 46vw">
+                    <img src="assets/foto/facciata.jpg" srcset="assets/foto/facciata-800.jpg 800w, assets/foto/facciata.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La facciata della villa sul giardino" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>La facciata sul giardino</figcaption>
@@ -275,7 +307,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/villa-giardino.jpg" srcset="assets/foto/villa-giardino-800.jpg 800w, assets/foto/villa-giardino.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La villa vista dal viale, tra gli alberi" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/villa-giardino-800.webp 800w, assets/foto/villa-giardino.webp 1400w" sizes="(min-width: 45rem) 28vw, 46vw">
+                    <img src="assets/foto/villa-giardino.jpg" srcset="assets/foto/villa-giardino-800.jpg 800w, assets/foto/villa-giardino.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La villa vista dal viale, tra gli alberi" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>La villa dal viale</figcaption>
@@ -285,7 +320,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/gazebo.jpg" srcset="assets/foto/gazebo-800.jpg 800w, assets/foto/gazebo.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Il gazebo in giardino con la tavola apparecchiata" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/gazebo-800.webp 800w, assets/foto/gazebo.webp 1400w" sizes="(min-width: 45rem) 28vw, 46vw">
+                    <img src="assets/foto/gazebo.jpg" srcset="assets/foto/gazebo-800.jpg 800w, assets/foto/gazebo.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Il gazebo in giardino con la tavola apparecchiata" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>Il gazebo in giardino</figcaption>
@@ -295,7 +333,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/portico.jpg" srcset="assets/foto/portico-800.jpg 800w, assets/foto/portico.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La vista sulle colline dal portico" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/portico-800.webp 800w, assets/foto/portico.webp 1400w" sizes="(min-width: 45rem) 28vw, 46vw">
+                    <img src="assets/foto/portico.jpg" srcset="assets/foto/portico-800.jpg 800w, assets/foto/portico.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La vista sulle colline dal portico" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>La vista dal portico</figcaption>
@@ -305,7 +346,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/salotto.jpg" srcset="assets/foto/salotto-800.jpg 800w, assets/foto/salotto.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="L’angolo salotto con il divano e le librerie" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/salotto-800.webp 800w, assets/foto/salotto.webp 1400w" sizes="(min-width: 45rem) 28vw, 46vw">
+                    <img src="assets/foto/salotto.jpg" srcset="assets/foto/salotto-800.jpg 800w, assets/foto/salotto.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="L’angolo salotto con il divano e le librerie" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>Il salotto</figcaption>
@@ -315,7 +359,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/bagno.jpg" srcset="assets/foto/bagno-800.jpg 800w, assets/foto/bagno.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Uno dei due bagni, con bidet" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/bagno-800.webp 800w, assets/foto/bagno.webp 1400w" sizes="(min-width: 45rem) 28vw, 46vw">
+                    <img src="assets/foto/bagno.jpg" srcset="assets/foto/bagno-800.jpg 800w, assets/foto/bagno.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Uno dei due bagni, con bidet" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>Uno dei due bagni</figcaption>
@@ -351,7 +398,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/rampa.jpg" srcset="assets/foto/rampa-800.jpg 800w, assets/foto/rampa.jpg 1400w" sizes="(min-width: 45rem) 34vw, 82vw" alt="La rampa con il corrimano che porta all’ingresso della villa" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/rampa-800.webp 800w, assets/foto/rampa.webp 1400w" sizes="(min-width: 45rem) 34vw, 82vw">
+                    <img src="assets/foto/rampa.jpg" srcset="assets/foto/rampa-800.jpg 800w, assets/foto/rampa.jpg 1400w" sizes="(min-width: 45rem) 34vw, 82vw" alt="La rampa con il corrimano che porta all’ingresso della villa" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
               <figcaption>La rampa che porta all’ingresso</figcaption>
@@ -377,7 +427,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/stanza-terrazzo.jpg" srcset="assets/foto/stanza-terrazzo-800.jpg 800w, assets/foto/stanza-terrazzo.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza matrimoniale con la porta sulla terrazza" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/stanza-terrazzo-800.webp 800w, assets/foto/stanza-terrazzo.webp 1400w" sizes="(min-width: 45rem) 28vw, 78vw">
+                    <img src="assets/foto/stanza-terrazzo.jpg" srcset="assets/foto/stanza-terrazzo-800.jpg 800w, assets/foto/stanza-terrazzo.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza matrimoniale con la porta sulla terrazza" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
             </figure>
@@ -394,7 +447,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/stanza-due-letti.jpg" srcset="assets/foto/stanza-due-letti-800.jpg 800w, assets/foto/stanza-due-letti.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza con due letti singoli" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/stanza-due-letti-800.webp 800w, assets/foto/stanza-due-letti.webp 1400w" sizes="(min-width: 45rem) 28vw, 78vw">
+                    <img src="assets/foto/stanza-due-letti.jpg" srcset="assets/foto/stanza-due-letti-800.jpg 800w, assets/foto/stanza-due-letti.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza con due letti singoli" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
             </figure>
@@ -410,7 +466,10 @@
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <img src="assets/foto/stanza-matrimoniale.jpg" srcset="assets/foto/stanza-matrimoniale-800.jpg 800w, assets/foto/stanza-matrimoniale.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza matrimoniale" width="1400" height="1050" loading="lazy">
+                  <picture>
+                    <source type="image/webp" srcset="assets/foto/stanza-matrimoniale-800.webp 800w, assets/foto/stanza-matrimoniale.webp 1400w" sizes="(min-width: 45rem) 28vw, 78vw">
+                    <img src="assets/foto/stanza-matrimoniale.jpg" srcset="assets/foto/stanza-matrimoniale-800.jpg 800w, assets/foto/stanza-matrimoniale.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza matrimoniale" width="1400" height="1050" loading="lazy" decoding="async">
+                  </picture>
                 </span>
               </span>
             </figure>
@@ -446,7 +505,10 @@
         <figure class="foto" style="--formato:4/3">
           <span class="foto__lastra">
             <span class="foto__vista">
-              <img src="assets/foto/colazione.jpg" srcset="assets/foto/colazione-800.jpg 800w, assets/foto/colazione.jpg 1400w" sizes="(min-width: 45rem) 45vw, 92vw" alt="La cucina con il tavolo e le tazze della colazione" width="1400" height="1050" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/foto/colazione-800.webp 800w, assets/foto/colazione.webp 1400w" sizes="(min-width: 45rem) 45vw, 92vw">
+                <img src="assets/foto/colazione.jpg" srcset="assets/foto/colazione-800.jpg 800w, assets/foto/colazione.jpg 1400w" sizes="(min-width: 45rem) 45vw, 92vw" alt="La cucina con il tavolo e le tazze della colazione" width="1400" height="1050" loading="lazy" decoding="async">
+              </picture>
             </span>
           </span>
         </figure>
@@ -475,7 +537,10 @@
         <figure class="foto foto--larga" style="--formato:16/9">
           <span class="foto__lastra">
             <span class="foto__vista">
-              <img src="assets/foto/colline.jpg" srcset="assets/foto/colline-800.jpg 800w, assets/foto/colline.jpg 1600w" sizes="(min-width: 68.75rem) 68vw, 92vw" alt="L’ingresso della villa, con le colline sullo sfondo" width="1600" height="900" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/foto/colline-800.webp 800w, assets/foto/colline.webp 1600w" sizes="(min-width: 68.75rem) 68vw, 92vw">
+                <img src="assets/foto/colline.jpg" srcset="assets/foto/colline-800.jpg 800w, assets/foto/colline.jpg 1600w" sizes="(min-width: 68.75rem) 68vw, 92vw" alt="L’ingresso della villa, con le colline sullo sfondo" width="1600" height="900" loading="lazy" decoding="async">
+              </picture>
             </span>
           </span>
           <figcaption>L’ingresso, con le colline intorno</figcaption>

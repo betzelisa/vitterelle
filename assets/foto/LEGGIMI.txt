@@ -10,7 +10,8 @@ leggera: bilancio del bianco, luce, saturazione e un contrasto morbido che
 porta i neri verso il marrone e i bianchi verso l'avorio. Così foto fatte
 in momenti e con luci diverse stanno bene insieme e accanto alla palette.
 
-Per ogni foto escono due file: <nome>.jpg e <nome>-800.jpg (per i telefoni).
+Per ogni foto escono due misure, <nome> e <nome>-800 (per i telefoni),
+ciascuna in JPG e in WebP.
 
 Per cambiare una foto: mettete il nuovo originale in "originali", aggiornate
 la riga corrispondente nell'elenco FOTO in cima allo script (file, formato,

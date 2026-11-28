@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /assets/foto/originali/
+Disallow: /strumenti/
