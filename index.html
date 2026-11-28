@@ -33,8 +33,11 @@
     "addressCountry": "IT"
   },
   "numberOfRooms": 3,
+  "petsAllowed": true,
   "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "Accessibile in sedia a rotelle", "value": true }
+    { "@type": "LocationFeatureSpecification", "name": "Accessibile in sedia a rotelle", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Ascensore", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito", "value": true }
   ]
 }
 </script>
@@ -90,6 +93,22 @@
       <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><path d="M7 11h34v22H23l-9 8v-8H7z"/></g>
       <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h34v22H23l-9 8v-8H7z"/><path d="M14 19h20M14 25h12"/></g>
     </symbol>
+    <symbol id="i-gruccia" viewBox="0 0 48 48">
+      <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><path d="M24 19L7.5 31.5a2 2 0 0 0 1.2 3.6h30.6a2 2 0 0 0 1.2-3.6z"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 19L7.5 31.5a2 2 0 0 0 1.2 3.6h30.6a2 2 0 0 0 1.2-3.6z"/><path d="M24 19v-2.5a3.5 3.5 0 1 0-3.5-3.5"/></g>
+    </symbol>
+    <symbol id="i-ascensore" viewBox="0 0 48 48">
+      <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><rect x="9" y="8" width="30" height="32" rx="2"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="30" height="32" rx="2"/><path d="M24 8v32M16.5 29V19M13 22.5l3.5-3.5 3.5 3.5M31.5 19v10M28 25.5l3.5 3.5 3.5-3.5"/></g>
+    </symbol>
+    <symbol id="i-zampa" viewBox="0 0 48 48">
+      <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><path d="M24 23.5c-4.7 0-8.5 4.3-8.5 8.4 0 2.9 2.1 4.6 4.6 4.6 1.5 0 2.6-.7 3.9-.7s2.4.7 3.9.7c2.5 0 4.6-1.7 4.6-4.6 0-4.1-3.8-8.4-8.5-8.400z"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 23.5c-4.7 0-8.5 4.3-8.5 8.4 0 2.9 2.1 4.6 4.6 4.6 1.5 0 2.6-.7 3.9-.7s2.4.7 3.9.7c2.5 0 4.6-1.7 4.6-4.6 0-4.1-3.8-8.4-8.5-8.400z"/><circle cx="12.5" cy="21" r="3"/><circle cx="19.5" cy="13.5" r="3"/><circle cx="28.5" cy="13.5" r="3"/><circle cx="35.5" cy="21" r="3"/></g>
+    </symbol>
+    <symbol id="i-valigia" viewBox="0 0 48 48">
+      <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><rect x="8" y="15" width="32" height="23" rx="3"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="32" height="23" rx="3"/><path d="M18.5 15v-3.500a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2V15M15.5 15v23M32.5 15v23"/></g>
+    </symbol>
     <symbol id="i-carrozzina" viewBox="0 0 48 48">
       <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><circle cx="21" cy="31" r="11"/></g>
       <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="8" r="3.5"/><path d="M19 13.5V26h11l5.5 11.5M19 19.5h9"/><path d="M14.7 22A11 11 0 1 0 31 35.6"/></g>
@@ -144,7 +163,7 @@
       <div class="striscia">
         <div class="dentro">
           <p class="occhiello">Bed &amp; Breakfast · Ciano di Zocca, Modena</p>
-          <p class="striscia__lato">Accessibile in sedia a rotelle · Colazione compresa · Parcheggio gratuito</p>
+          <p class="striscia__lato">Accessibile in sedia a rotelle · Colazione compresa · Animali ammessi</p>
         </div>
       </div>
       <div class="dentro">
@@ -175,8 +194,7 @@
         <ul class="conti" aria-label="La casa in breve">
           <li><span class="conto">3</span><span class="conto__voce">stanze<br>per gli ospiti</span></li>
           <li><span class="conto conto--stretto">100%</span><a class="conto__voce" href="#accessibilita">accessibile<br>in sedia a rotelle</a></li>
-          <!-- DA VERIFICARE: capienza dell'appartamento intero (5 secondo l'annuncio Airbnb) -->
-          <li><span class="conto">5</span><span class="conto__voce">ospiti<br>al massimo</span></li>
+          <li><span class="conto">7</span><span class="conto__voce">ospiti<br>al massimo</span></li>
           <li><span class="conto">20</span><span class="conto__voce">minuti<br>dall’A1</span></li>
         </ul>
       </div>
@@ -192,8 +210,8 @@
 
         <div class="casa__griglia">
           <div class="prosa">
-            <p>Le Vitterelle è a Ciano, una frazione di Zocca, dove la pianura tra Modena e Bologna comincia a salire verso l’Appennino. Le stanze sono in un appartamento all’interno della villa, circondata dal verde.</p>
-            <p>Oltre alla vostra stanza avete a disposizione il salone, la cucina con frigorifero e piano cottura, il giardino e la terrazza. Lenzuola e asciugamani li trovate già in camera.</p>
+            <p>Le Vitterelle è a Ciano, una frazione di Zocca, tra Bologna e Modena: una zona tranquilla e silenziosa delle Terre di Castelli. Le stanze sono in un appartamento luminoso all’interno della villa, circondata da un ampio giardino.</p>
+            <p>Oltre alla vostra stanza avete a disposizione il salone, con l’angolo relax e una grande tavola, la cucina attrezzata, la terrazza con vista sulle colline e il giardino. Lenzuola e asciugamani li trovate già in camera.</p>
             <!-- DA VERIFICARE: nome di chi accoglie e lingue parlate -->
             <p>Vi accoglie Elena. In casa si parla italiano e tedesco.</p>
           </div>
@@ -219,14 +237,18 @@
 
         <h3 class="sottotitolo">Cosa trovate</h3>
         <ul class="dotazioni">
-          <li><svg class="icona" aria-hidden="true"><use href="#i-salone"/></svg><span><b>Salone comune</b>con area salotto e TV</span></li>
-          <li><svg class="icona" aria-hidden="true"><use href="#i-cucina"/></svg><span><b>Cucina</b>con frigorifero e piano cottura</span></li>
-          <li><svg class="icona" aria-hidden="true"><use href="#i-giardino"/></svg><span><b>Giardino</b>intorno alla villa</span></li>
-          <li><svg class="icona" aria-hidden="true"><use href="#i-terrazza"/></svg><span><b>Terrazza</b>per stare all’aperto</span></li>
-          <li><svg class="icona" aria-hidden="true"><use href="#i-bagno"/></svg><span><b>Due bagni</b>entrambi con bidet</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-salone"/></svg><span><b>Salone comune</b>con TV e libri</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-cucina"/></svg><span><b>Cucina</b>frigorifero, congelatore, stoviglie</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-giardino"/></svg><span><b>Giardino</b>ampio e recintato</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-terrazza"/></svg><span><b>Terrazza</b>con vista sulle colline</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-bagno"/></svg><span><b>Due bagni</b>con bidet e asciugacapelli</span></li>
           <li><svg class="icona" aria-hidden="true"><use href="#i-biancheria"/></svg><span><b>Biancheria</b>lenzuola e asciugamani</span></li>
-          <li><svg class="icona" aria-hidden="true"><use href="#i-wifi"/></svg><span><b>Wi‑Fi</b>gratuito</span></li>
-          <li><svg class="icona" aria-hidden="true"><use href="#i-parcheggio"/></svg><span><b>Parcheggio</b>privato e gratuito</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-gruccia"/></svg><span><b>In camera</b>grucce, tende oscuranti, ferro da stiro</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-wifi"/></svg><span><b>Wi‑Fi</b>e riscaldamento</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-parcheggio"/></svg><span><b>Parcheggio gratuito</b>in garage o in giardino</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-ascensore"/></svg><span><b>Ascensore</b>porta larga almeno 81 cm</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-zampa"/></svg><span><b>Animali ammessi</b>il giardino è recintato</span></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-valigia"/></svg><span><b>Deposito bagagli</b>prima e dopo il soggiorno</span></li>
         </ul>
 
         <h3 class="sottotitolo">La casa in immagini</h3>
@@ -306,15 +328,17 @@
                 <h2>Tutta la casa è accessibile in sedia a rotelle.</h2>
               </header>
               <div class="prosa">
-                <p>Chi si muove in sedia a rotelle entra dalla rampa e, dentro, raggiunge e usa il salone, la cucina e ognuna delle tre stanze.</p>
+                <p>Chi si muove in sedia a rotelle entra dalla rampa e, dentro, raggiunge e usa il salone, la cucina e ognuna delle tre stanze. In casa c’è anche un ascensore.</p>
               </div>
               <dl class="scheda">
                 <div><dt>Ingresso</dt><dd>dalla rampa</dd></div>
+                <div><dt>Ascensore, profondità</dt><dd>almeno 132 cm</dd></div>
+                <div><dt>Ascensore, porta</dt><dd>almeno 81 cm</dd></div>
                 <div><dt>Salone e cucina</dt><dd>accessibili</dd></div>
                 <div><dt>Le tre stanze</dt><dd>tutte accessibili</dd></div>
               </dl>
-              <!-- DA COMPLETARE: misure delle porte e dotazioni dei bagni, se disponibili -->
-              <p class="accesso__nota"><svg class="icona" aria-hidden="true"><use href="#i-carrozzina"/></svg><span>Vi servono le misure delle porte o altri dettagli? Scrivetelo nella <a href="#richiesta">richiesta</a>: vi rispondiamo prima che prenotiate.</span></p>
+              <!-- DA COMPLETARE: misure delle porte interne e dotazioni dei bagni, se disponibili -->
+              <p class="accesso__nota"><svg class="icona" aria-hidden="true"><use href="#i-carrozzina"/></svg><span>Vi servono le misure delle porte interne o altri dettagli? Scrivetelo nella <a href="#richiesta">richiesta</a>: vi rispondiamo prima che prenotiate.</span></p>
             </div>
             <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
@@ -335,6 +359,8 @@
         <header class="titolo">
           <p class="occhiello">Le stanze</p>
           <h2>Tre stanze, una alla volta o tutte insieme.</h2>
+          <!-- DA VERIFICARE: come sono divisi i due bagni tra le stanze -->
+          <p class="titolo__sotto">Le due matrimoniali si possono prenotare insieme, con un bagno riservato; il secondo bagno resta alla stanza con due letti.</p>
         </header>
 
         <!-- DA VERIFICARE: nomi, letti e dotazioni di ogni stanza con gli annunci Airbnb.
@@ -400,7 +426,7 @@
               <h3>Le tre stanze, i due bagni, la cucina e il salone riservati a voi.</h3>
             </div>
             <div class="riquadro__lato">
-              <p>Per una famiglia o un gruppo di amici, fino a cinque persone. Nessun altro ospite in casa, e tutto accessibile in sedia a rotelle.</p>
+              <p>Per una famiglia o un gruppo di amici: sei posti letto, sette con il letto aggiunto. Nessun altro ospite in casa, e tutto accessibile in sedia a rotelle.</p>
               <a class="pulsante" href="#richiesta" data-scegli="appartamento">Chiedi per tutta la casa</a>
             </div>
           </div>
@@ -456,20 +482,20 @@
               <address>Via Ciano 4430/b<br>41059 Zocca (MO)</address>
             </div>
             <div class="prosa">
-              <p>In auto siamo a 20 minuti dal casello di Valsamoggia, sull’A1 tra Modena e Bologna. Il parcheggio è privato e gratuito.</p>
+              <p>In auto siamo a 20 minuti dal casello di Valsamoggia, sull’A1 tra Modena e Bologna. I mezzi pubblici sono pochi: conviene arrivare con un mezzo proprio.</p>
+              <p>Si parcheggia gratis, al coperto nel garage interrato oppure nel giardino recintato.</p>
             </div>
             <a class="pulsante" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Vitterelle+Via+Ciano+4430+Zocca+MO" target="_blank" rel="noopener">Apri la mappa <svg class="segno" aria-hidden="true"><use href="#i-esterno"/></svg></a>
           </div>
 
           <div class="dove__intorno">
             <h3 class="sottotitolo">Nei dintorni</h3>
-            <!-- DA VERIFICARE: aggiungere le distanze reali da casa -->
             <dl class="luoghi">
-              <div><dt>Zocca</dt><dd>Il capoluogo, a circa 8 km, con negozi e ristoranti.</dd></div>
-              <div><dt>Sassi di Roccamalatina</dt><dd>Le guglie di arenaria e i sentieri del parco regionale.</dd></div>
-              <div><dt>Vignola</dt><dd>La Rocca e, in primavera, le ciliegie.</dd></div>
+              <div><dt>I paesi vicini</dt><dd>Zocca, Castello di Serravalle, Savigno, Monteveglio e Bazzano, nelle Terre di Castelli.</dd></div>
+              <div><dt>A piedi e in bici</dt><dd>Camminate e giri in bicicletta nei parchi naturali qui intorno.</dd></div>
+              <div><dt>Bologna</dt><dd>La Fiera e l’aeroporto si raggiungono in 30 minuti. Poi il centro, con i portici e le torri.</dd></div>
               <div><dt>Modena</dt><dd>Il Duomo, la Ghirlandina, le acetaie.</dd></div>
-              <div><dt>Bologna</dt><dd>I portici e le torri.</dd></div>
+              <div><dt>Dopo un concerto</dt><dd>Un posto dove dormire dopo una serata all’Unipol Arena o all’Arena di Reggio Emilia.</dd></div>
               <div><dt>A tavola</dt><dd>Borlenghi, crescentine e castagne: la cucina dell’Appennino modenese.</dd></div>
             </dl>
           </div>
@@ -483,7 +509,7 @@
         <header class="titolo">
           <p class="occhiello">Richiesta</p>
           <h2>Scriveteci le date, vi rispondiamo noi.</h2>
-          <p class="titolo__sotto">Compilate i campi: a destra si prepara il messaggio. Potete mandarlo per email o su WhatsApp. Non è una prenotazione finché non vi confermiamo la disponibilità.</p>
+          <p class="titolo__sotto">Compilate i campi: a destra si prepara il messaggio. Potete mandarlo per email o su WhatsApp. Non è una prenotazione finché non vi confermiamo la disponibilità. Accogliamo anche soggiorni lunghi.</p>
         </header>
 
         <div class="richiesta__griglia">
@@ -494,7 +520,7 @@
                 <label class="scelta"><input type="radio" name="stanza" id="st-terrazzo" value="terrazzo" data-nome="Stanza con terrazzo" data-max="2" checked><span>Con terrazzo</span></label>
                 <label class="scelta"><input type="radio" name="stanza" id="st-due-letti" value="due-letti" data-nome="Stanza con due letti" data-max="2"><span>Due letti</span></label>
                 <label class="scelta"><input type="radio" name="stanza" id="st-matrimoniale" value="matrimoniale" data-nome="Stanza matrimoniale" data-max="2"><span>Matrimoniale</span></label>
-                <label class="scelta"><input type="radio" name="stanza" id="st-appartamento" value="appartamento" data-nome="Tutto l’appartamento" data-max="5"><span>Tutta la casa</span></label>
+                <label class="scelta"><input type="radio" name="stanza" id="st-appartamento" value="appartamento" data-nome="Tutto l’appartamento" data-max="7"><span>Tutta la casa</span></label>
               </div>
             </fieldset>
 
@@ -520,9 +546,10 @@
             </div>
 
             <fieldset class="campo">
-              <legend>Accessibilità</legend>
+              <legend>Da sapere</legend>
               <div class="scelte">
                 <label class="scelta"><input type="checkbox" id="carrozzina" name="carrozzina"><span>Viaggiamo con una sedia a rotelle</span></label>
+                <label class="scelta"><input type="checkbox" id="animale" name="animale"><span>Portiamo un animale</span></label>
               </div>
             </fieldset>
 

@@ -118,6 +118,7 @@
     nome: uno('#nome'),
     note: uno('#note'),
     carrozzina: uno('#carrozzina'),
+    animale: uno('#animale'),
     ospiti: uno('#ospiti'),
     meno: uno('#ospiti-meno'),
     piu: uno('#ospiti-piu'),
@@ -191,6 +192,7 @@
       `Ospiti: ${ospiti}`,
     ];
     if (campo.carrozzina.checked) righe.push('Viaggiamo con una sedia a rotelle.');
+    if (campo.animale.checked) righe.push('Portiamo un animale.');
     if (note) righe.push(`Note: ${note}`);
     righe.push('', nome ? `Grazie, ${nome}` : 'Grazie');
     const testo = righe.join('\n');

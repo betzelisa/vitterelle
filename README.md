@@ -44,9 +44,8 @@ o su WhatsApp. Indirizzo e numero sono in cima alla sezione 4 di `js/sito.js`.
 Nel codice sono segnati con `DA VERIFICARE` o `DA COMPLETARE`:
 
 - nomi, letti e dotazioni delle tre stanze; manca una foto della stanza con terrazzo;
-- capienza dell'appartamento intero (5 ospiti);
 - chi accoglie gli ospiti e le lingue parlate;
-- distanze dei luoghi nei dintorni;
+- come sono divisi i due bagni tra le stanze;
 - che il numero di telefono risponda su WhatsApp;
 - collegamento ad Airbnb;
 - dettagli di accessibilità (misure delle porte, dotazioni dei bagni), se si vogliono indicare;
