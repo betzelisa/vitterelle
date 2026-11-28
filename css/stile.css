@@ -713,6 +713,69 @@ a.conto__voce:hover { text-decoration-color: currentColor; }
 .luoghi dt { font-weight: 700; }
 .luoghi dd { text-wrap: pretty; }
 
+/* ───────── Domande frequenti ───────── */
+
+.domande__griglia { display: grid; gap: clamp(1.5rem, 5vw, 4rem); }
+.domande__griglia .titolo { margin-bottom: 0; align-content: start; }
+.titolo__sotto a { color: var(--marrone); text-decoration-color: var(--filo-forte); }
+.titolo__sotto a:hover { text-decoration-color: currentColor; }
+
+.domande { border-bottom: 1px solid var(--filo); }
+.domanda { border-top: 1px solid var(--filo); }
+.domanda summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 3.75rem;
+  padding: .875rem 0;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+.domanda summary::-webkit-details-marker { display: none; }
+/* Il segno: un cerchio con il più, che aperto diventa un meno su tinta miele. */
+.domanda summary::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding-bottom: .1em;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 50%;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.domanda summary:hover::after { background: var(--miele); }
+.domanda[open] summary { font-weight: 700; }
+.domanda[open] summary::after { content: "\2212"; background: var(--miele); font-weight: 400; }
+.domanda p { max-width: 36rem; padding: 0 3.25rem 1.5rem 0; text-wrap: pretty; }
+
+/* ───────── Lingue ───────── */
+
+.lingue { display: flex; gap: .375rem; margin-top: 1.5rem; }
+.lingue a {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: var(--tratto) solid transparent;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  text-decoration: none;
+}
+.lingue a:hover { border-color: var(--filo-forte); }
+.lingue a[aria-current="true"] { border-color: var(--marrone); background: var(--miele); }
+.lingue--piede { margin-top: 0; }
+.lingue--piede a[aria-current="true"] { border-color: var(--avorio); background: none; }
+.lingue--piede a:hover { border-color: rgba(248, 244, 236, .5); }
+
 /* ───────── Richiesta ───────── */
 
 .richiesta__griglia { display: grid; align-items: start; gap: clamp(2.5rem, 6vw, 4.5rem); }
@@ -851,6 +914,7 @@ input[type="date"].casella::-webkit-date-and-time-value { text-align: left; }
 .piede a { text-decoration-color: rgba(248, 244, 236, .45); }
 .piede a:hover { text-decoration-color: currentColor; }
 .piede :focus-visible { outline-color: var(--avorio); }
+.piede .lingue { grid-column: 1 / -1; }
 .piede__note {
   padding-top: 1.5rem;
   border-top: 1px solid rgba(248, 244, 236, .25);
@@ -920,6 +984,13 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
     text-transform: uppercase;
     color: var(--marrone-tenue);
   }
+  .stanza:lang(de) h3::before { content: counter(stanza) " von 3"; }
+  .stanza:lang(en) h3::before { content: counter(stanza) " of 3"; }
+}
+
+/* Su schermi molto stretti i pulsanti con testi lunghi possono andare a capo. */
+@media (max-width: 24rem) {
+  .riquadro .pulsante, .dove__arrivo .pulsante { white-space: normal; text-align: center; }
 }
 
 /* ───────── Da 720 px ───────── */
@@ -944,6 +1015,7 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   .riquadro--accesso .riquadro__carta { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .colazione { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .dove__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .domande__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
   .luoghi div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
   .richiesta__griglia { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .biglietto { position: sticky; top: 5.5rem; }
@@ -990,7 +1062,9 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   }
   .fianco__piede { margin-top: auto; padding-top: 2rem; }
 
-  .indice a { padding-block: .5rem; }
+  .indice a { padding-block: .4375rem; }
+  .fianco .lingue { margin-top: 1.25rem; margin-left: -.875rem; }
+  .fianco .lingue a { min-width: 2.5rem; min-height: 2.5rem; }
   .barra-azioni, .js.barra-visibile .barra-azioni { display: none; }
   html:not(.js) .piede__dentro { padding-bottom: 2rem; }
   section { scroll-margin-top: 0; }

@@ -11,6 +11,69 @@
   const uno = (sel, dove = document) => dove.querySelector(sel);
   const tutti = (sel, dove = document) => [...dove.querySelectorAll(sel)];
 
+  /* ── Testi scritti dallo script, nelle tre lingue del sito ────── */
+
+  const TESTI = {
+    it: {
+      locale: 'it-IT',
+      menu: 'Menu', chiudi: 'Chiudi',
+      ingrandisci: 'Ingrandisci',
+      massimoStanza: (n) => `al massimo ${n} in questa stanza`,
+      massimoCasa: (n) => `al massimo ${n} in tutta la casa`,
+      erroreDate: 'Scegliete la data di arrivo e quella di partenza.',
+      errorePassata: 'La data di arrivo è già passata.',
+      erroreOrdine: 'La partenza deve essere dopo l’arrivo.',
+      saluto: 'Buongiorno, vorrei sapere se c’è disponibilità a Le Vitterelle.',
+      stanza: 'Stanza', arrivo: 'Arrivo', partenza: 'Partenza', ospiti: 'Ospiti', note: 'Note',
+      daScegliere: 'da scegliere',
+      notti: (n) => (n === 1 ? 'notte' : 'notti'),
+      carrozzina: 'Viaggiamo con una sedia a rotelle.',
+      animale: 'Portiamo un animale.',
+      grazie: 'Grazie',
+      oggetto: 'Richiesta di disponibilità',
+      copia: 'Copia il testo', copiato: 'Testo copiato', selezionato: 'Testo selezionato: copiatelo',
+    },
+    de: {
+      locale: 'de-DE',
+      menu: 'Menü', chiudi: 'Zu',
+      ingrandisci: 'Vergrößern',
+      massimoStanza: (n) => `höchstens ${n} in diesem Zimmer`,
+      massimoCasa: (n) => `höchstens ${n} im ganzen Haus`,
+      erroreDate: 'Bitte wählen Sie An- und Abreisedatum.',
+      errorePassata: 'Das Anreisedatum liegt in der Vergangenheit.',
+      erroreOrdine: 'Die Abreise muss nach der Anreise liegen.',
+      saluto: 'Guten Tag, ich möchte wissen, ob im Le Vitterelle etwas frei ist.',
+      stanza: 'Zimmer', arrivo: 'Anreise', partenza: 'Abreise', ospiti: 'Gäste', note: 'Anmerkungen',
+      daScegliere: 'noch offen',
+      notti: (n) => (n === 1 ? 'Nacht' : 'Nächte'),
+      carrozzina: 'Wir reisen mit einem Rollstuhl.',
+      animale: 'Wir bringen ein Tier mit.',
+      grazie: 'Vielen Dank',
+      oggetto: 'Anfrage',
+      copia: 'Text kopieren', copiato: 'Text kopiert', selezionato: 'Text markiert: bitte kopieren',
+    },
+    en: {
+      locale: 'en-GB',
+      menu: 'Menu', chiudi: 'Close',
+      ingrandisci: 'Enlarge',
+      massimoStanza: (n) => `up to ${n} in this room`,
+      massimoCasa: (n) => `up to ${n} in the whole apartment`,
+      erroreDate: 'Please choose your arrival and departure dates.',
+      errorePassata: 'The arrival date is in the past.',
+      erroreOrdine: 'Departure must be after arrival.',
+      saluto: 'Hello, I would like to know whether Le Vitterelle is available.',
+      stanza: 'Room', arrivo: 'Arrival', partenza: 'Departure', ospiti: 'Guests', note: 'Notes',
+      daScegliere: 'to be chosen',
+      notti: (n) => (n === 1 ? 'night' : 'nights'),
+      carrozzina: 'We are travelling with a wheelchair.',
+      animale: 'We are bringing a pet.',
+      grazie: 'Thank you',
+      oggetto: 'Availability request',
+      copia: 'Copy the text', copiato: 'Text copied', selezionato: 'Text selected: please copy it',
+    },
+  };
+  const T = TESTI[radice.lang] || TESTI.it;
+
   /* ── 1. Fotografie ───────────────────────────────────────────── */
 
   tutti('.foto img').forEach((img) => {
@@ -40,7 +103,7 @@
       img.closest('.foto').classList.add('foto--apribile');
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', `Ingrandisci: ${img.alt}`);
+      img.setAttribute('aria-label', `${T.ingrandisci}: ${img.alt}`);
       img.addEventListener('click', () => apriFoto(img));
       img.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apriFoto(img); }
@@ -58,7 +121,7 @@
   const impostaMenu = (aperto) => {
     radice.classList.toggle('menu-aperto', aperto);
     apri.setAttribute('aria-expanded', String(aperto));
-    apri.textContent = aperto ? 'Chiudi' : 'Menu';
+    apri.textContent = aperto ? T.chiudi : T.menu;
   };
 
   if (apri && menu) {
@@ -143,7 +206,7 @@
     return `${data.getFullYear()}-${due(data.getMonth() + 1)}-${due(data.getDate())}`;
   };
   const piuGiorni = (data, n) => new Date(data.getFullYear(), data.getMonth(), data.getDate() + n);
-  const inParole = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const inParole = new Intl.DateTimeFormat(T.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const stanzaScelta = () => uno('input[name="stanza"]:checked', modulo);
 
@@ -164,17 +227,17 @@
     campo.meno.disabled = ospiti <= 1;
     campo.piu.disabled = ospiti >= massimo;
     campo.notaOspiti.textContent = stanza.value === 'appartamento'
-      ? `al massimo ${massimo} in tutta la casa`
-      : `al massimo ${massimo} in questa stanza`;
+      ? T.massimoCasa(massimo)
+      : T.massimoStanza(massimo);
 
     const arrivo = inData(campo.arrivo.value);
     const partenza = inData(campo.partenza.value);
     if (arrivo) campo.partenza.min = inValore(piuGiorni(arrivo, 1));
 
     let errore = '';
-    if (!arrivo || !partenza) errore = 'Scegliete la data di arrivo e quella di partenza.';
-    else if (arrivo < adesso) errore = 'La data di arrivo è già passata.';
-    else if (partenza <= arrivo) errore = 'La partenza deve essere dopo l’arrivo.';
+    if (!arrivo || !partenza) errore = T.erroreDate;
+    else if (arrivo < adesso) errore = T.errorePassata;
+    else if (partenza <= arrivo) errore = T.erroreOrdine;
 
     campo.arrivo.setAttribute('aria-invalid', String(Boolean(errore) && (!arrivo || arrivo < adesso)));
     campo.partenza.setAttribute('aria-invalid', String(Boolean(errore) && (!partenza || (arrivo && partenza <= arrivo))));
@@ -184,24 +247,24 @@
     const note = campo.note.value.trim();
 
     const righe = [
-      'Buongiorno, vorrei sapere se c’è disponibilità a Le Vitterelle.',
+      T.saluto,
       '',
-      `Stanza: ${stanza.dataset.nome}`,
-      `Arrivo: ${arrivo ? inParole.format(arrivo) : 'da scegliere'}`,
-      `Partenza: ${partenza ? inParole.format(partenza) : 'da scegliere'}${notti > 0 ? ` (${notti}\u00a0${notti === 1 ? 'notte' : 'notti'})` : ''}`,
-      `Ospiti: ${ospiti}`,
+      `${T.stanza}: ${stanza.dataset.nome}`,
+      `${T.arrivo}: ${arrivo ? inParole.format(arrivo) : T.daScegliere}`,
+      `${T.partenza}: ${partenza ? inParole.format(partenza) : T.daScegliere}${notti > 0 ? ` (${notti}\u00a0${T.notti(notti)})` : ''}`,
+      `${T.ospiti}: ${ospiti}`,
     ];
-    if (campo.carrozzina.checked) righe.push('Viaggiamo con una sedia a rotelle.');
-    if (campo.animale.checked) righe.push('Portiamo un animale.');
-    if (note) righe.push(`Note: ${note}`);
-    righe.push('', nome ? `Grazie, ${nome}` : 'Grazie');
+    if (campo.carrozzina.checked) righe.push(T.carrozzina);
+    if (campo.animale.checked) righe.push(T.animale);
+    if (note) righe.push(`${T.note}: ${note}`);
+    righe.push('', nome ? `${T.grazie}, ${nome}` : T.grazie);
     const testo = righe.join('\n');
 
     anteprima.textContent = testo;
     avviso.textContent = errore;
     avviso.hidden = !errore;
 
-    const oggetto = `Richiesta di disponibilità${arrivo && !errore ? `, ${new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long' }).format(arrivo)}` : ''}`;
+    const oggetto = `${T.oggetto}${arrivo && !errore ? `, ${new Intl.DateTimeFormat(T.locale, { day: 'numeric', month: 'long' }).format(arrivo)}` : ''}`;
     inviaEmail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo.replace(/\n/g, '\r\n'))}`;
     inviaWhatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`;
     [inviaEmail, inviaWhatsapp].forEach((a) => {
@@ -230,17 +293,17 @@
   }));
 
   copia.addEventListener('click', async () => {
-    const etichetta = 'Copia il testo';
+    const etichetta = T.copia;
     try {
       await navigator.clipboard.writeText(anteprima.textContent);
-      copia.textContent = 'Testo copiato';
+      copia.textContent = T.copiato;
     } catch {
       const selezione = window.getSelection();
       const intervallo = document.createRange();
       intervallo.selectNodeContents(anteprima);
       selezione.removeAllRanges();
       selezione.addRange(intervallo);
-      copia.textContent = 'Testo selezionato: copiatelo';
+      copia.textContent = T.selezionato;
     }
     window.setTimeout(() => { copia.textContent = etichetta; }, 2400);
   });

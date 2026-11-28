@@ -5,7 +5,8 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
 
 ## Struttura
 
-    index.html          testi e struttura della pagina
+    index.html          la pagina in italiano: testi e struttura (l'unica da modificare a mano)
+    de/, en/            le pagine in tedesco e in inglese, generate da strumenti/traduci.py
     css/stile.css       stile; in testa al file ci sono i colori e le misure
     js/sito.js          foto, menu, indice, modulo di richiesta
     assets/logo/        timbro e simbolo (file originali del brand, non ridisegnati)
@@ -14,6 +15,7 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
     assets/foto/        le fotografie pronte; in originali/ quelle di partenza
     strumenti/          prepara-foto.py: ritaglia e uniforma le fotografie
                         ritaglia-schermate.py: toglie bordi e scritte da una schermata
+                        traduci.py e traduzioni.py: generano le pagine in tedesco e inglese
                         imposta-dominio.py: scrive nel sito l'indirizzo definitivo
     robots.txt          indicazioni per i motori di ricerca
 
@@ -37,6 +39,17 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
   va a registro al passaggio del puntatore.
 - **Brand**: palette Lino, Bellota Text, timbro mai sotto i 160 px, simbolo mai sotto i 48.
 
+## Lingue
+
+Il sito è in italiano, tedesco e inglese. Si modifica solo `index.html`; poi:
+
+    python3 strumenti/traduci.py
+
+riscrive `de/index.html` e `en/index.html` con le traduzioni di `strumenti/traduzioni.py`
+(una riga per testo: italiano, tedesco, inglese). Se un testo italiano cambia o è nuovo e
+manca la traduzione, lo script si ferma e dice quale. I testi scritti dal JavaScript
+(messaggio della richiesta, avvisi) sono in cima a `js/sito.js`.
+
 ## Motori di ricerca
 
 - Titolo e descrizione della pagina puntano su: bed & breakfast, Zocca, Modena e Bologna,
@@ -50,8 +63,8 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
 
     python3 strumenti/imposta-dominio.py https://www.esempio.it
 
-Scrive l'indirizzo canonico, l'immagine delle condivisioni con l'indirizzo completo,
-i dati strutturati e `sitemap.xml`.
+Scrive l'indirizzo canonico, i rimandi tra le tre lingue (hreflang), l'immagine delle
+condivisioni con l'indirizzo completo, i dati strutturati e `sitemap.xml`.
 
 ## Modulo di richiesta
 
@@ -63,6 +76,8 @@ o su WhatsApp. Indirizzo e numero sono in cima alla sezione 4 di `js/sito.js`.
 Nel codice sono segnati con `DA VERIFICARE` o `DA COMPLETARE`:
 
 - "vista sul giardino" nella scheda della seconda matrimoniale;
+- tutte le risposte delle domande frequenti, in particolare gli orari di arrivo e partenza;
+- le traduzioni in tedesco e in inglese, da far rileggere a un madrelingua;
 - chi accoglie gli ospiti;
 - come sono divisi i due bagni tra le stanze;
 - che il numero di telefono risponda su WhatsApp;

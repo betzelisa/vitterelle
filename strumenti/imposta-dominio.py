@@ -4,10 +4,12 @@
 Uso:  python3 strumenti/imposta-dominio.py https://www.esempio.it
 
 Da lanciare una volta, quando si conosce il dominio (e di nuovo se cambia).
-Aggiorna in index.html l'indirizzo canonico, l'immagine delle condivisioni e
-i dati strutturati; scrive sitemap.xml e aggiunge la sitemap a robots.txt.
+Aggiorna in index.html l'indirizzo canonico, i rimandi tra le lingue,
+l'immagine delle condivisioni e i dati strutturati; rigenera le pagine in
+tedesco e in inglese; scrive sitemap.xml e aggiunge la sitemap a robots.txt.
 """
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -28,6 +30,10 @@ def main():
         "<!-- dominio:inizio (righe scritte da strumenti/imposta-dominio.py) -->\n"
         f'<link rel="canonical" href="{base}">\n'
         f'<meta property="og:url" content="{base}">\n'
+        f'<link rel="alternate" hreflang="it" href="{base}">\n'
+        f'<link rel="alternate" hreflang="de" href="{base}de/">\n'
+        f'<link rel="alternate" hreflang="en" href="{base}en/">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{base}">\n'
         "<!-- dominio:fine -->"
     )
     s, n = re.subn(r"<!-- dominio:inizio.*?<!-- dominio:fine -->", lambda m: blocco, s, flags=re.S)
@@ -43,11 +49,13 @@ def main():
         1,
     )
     pagina.write_text(s, encoding="utf-8")
+    subprocess.run([sys.executable, str(RADICE / "strumenti" / "traduci.py")], check=True)
 
     (RADICE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url><loc>{base}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n"
+        + "".join(f"  <url><loc>{base}{l}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n" for l in ("", "de/", "en/"))
+        +
         "</urlset>\n",
         encoding="utf-8",
     )
