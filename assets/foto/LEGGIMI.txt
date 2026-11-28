@@ -17,10 +17,15 @@ la riga corrispondente nell'elenco FOTO in cima allo script (file, formato,
 punto da tenere al centro) e rilanciatelo. Per una correzione più o meno
 marcata, i valori sono subito sotto l'elenco.
 
+Se l'originale è una schermata (con barra, titolo e fondo bianco), prima
+va ridotto alla sola foto:
+
+    python3 strumenti/ritaglia-schermate.py schermata.png assets/foto/originali/NOME.jpg
+
   villa                   tonda, in apertura
+  salone, salotto, cucina, giardino                                    La casa
+  facciata, villa-giardino, gazebo, portico, salone-2, bagno           galleria
   rampa                   Accessibilità
-  salone, salotto         La casa
-  facciata, giardino, salone-2, cucina, bagno, stanza-matrimoniale-2   galleria
   stanza-terrazzo, stanza-due-letti, stanza-matrimoniale               Le stanze
   colazione               La colazione
   colline                 Dove siamo

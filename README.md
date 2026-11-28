@@ -13,6 +13,7 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
     assets/font/        Bellota Text (licenza OFL), servito dal sito stesso
     assets/foto/        le fotografie pronte; in originali/ quelle di partenza
     strumenti/          prepara-foto.py: ritaglia e uniforma le fotografie
+                        ritaglia-schermate.py: toglie bordi e scritte da una schermata
 
 ## Scelte di progetto
 
@@ -43,10 +44,9 @@ o su WhatsApp. Indirizzo e numero sono in cima alla sezione 4 di `js/sito.js`.
 
 Nel codice sono segnati con `DA VERIFICARE` o `DA COMPLETARE`:
 
-- nomi, letti e dotazioni delle tre stanze; manca una foto della stanza con terrazzo;
-- chi accoglie gli ospiti e le lingue parlate;
+- letti e dotazioni della stanza con due letti e della seconda matrimoniale;
+- chi accoglie gli ospiti;
 - come sono divisi i due bagni tra le stanze;
 - che il numero di telefono risponda su WhatsApp;
-- collegamento ad Airbnb;
 - dettagli di accessibilità (misure delle porte, dotazioni dei bagni), se si vogliono indicare;
 - CIN nel piede della pagina.
