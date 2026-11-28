@@ -1,0 +1,846 @@
+@font-face {
+  font-family: "Bellota Text";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-300-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-300-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bellota Text";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/font/bellota-text-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Le Vitterelle · foglio di stile
+
+   Impianto  Fianco fisso a sinistra (timbro e indice), contenuto in
+             colonna a destra. Sotto i 1100 px il fianco diventa una
+             barra in alto.
+   Segno     La velatura fuori registro del logo: una tinta chiara
+             appena sfalsata sotto la linea marrone. Torna su foto,
+             pulsanti, icone, riquadri e campi del modulo.
+   Forme     Tondo ciò che si tocca, squadrato ciò che si guarda.
+   Moto      Nessuna animazione di scorrimento. L'unico movimento è
+             la velatura che va a registro al passaggio del puntatore.
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Palette Lino (brand identity, pag. 06) */
+  --avorio: #F8F4EC;
+  --lino: #EAE2D3;
+  --perla: #E3E5E0;
+  --miele: #F3E6C4;
+  --marrone: #4A382B;
+
+  /* Derivati */
+  --marrone-tenue: #75645A;              /* testi secondari su avorio */
+  --filo: rgba(74, 56, 43, .2);          /* righe sottili */
+  --filo-forte: rgba(74, 56, 43, .45);   /* puntini, sottolineature */
+
+  /* Velatura: colore della tinta sfalsata e misura dello scarto */
+  --velatura: var(--lino);
+  --scarto: .3125rem;
+  --tratto: 1.5px;
+
+  --carattere: "Bellota Text", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+  --fianco: 17rem;
+  --gronda: clamp(1.25rem, 5vw, 4.5rem);
+  --respiro: clamp(4.5rem, 9vw, 8rem);
+
+  color-scheme: light;
+}
+
+/* ───────── Base ───────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--avorio);
+  color: var(--marrone);
+  font-family: var(--carattere);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-inline-size: 0; }
+legend { padding: 0; }
+address { font-style: normal; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+::selection { background: var(--miele); color: var(--marrone); }
+
+:focus-visible { outline: 2px solid var(--marrone); outline-offset: 3px; }
+
+.matrice { position: absolute; }
+
+.salta {
+  position: absolute;
+  left: var(--gronda);
+  top: -4rem;
+  z-index: 50;
+  padding: .625rem 1rem;
+  background: var(--marrone);
+  color: var(--avorio);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.salta:focus { top: .5rem; }
+
+/* ───────── Tipografia ───────── */
+
+h1 {
+  font-size: clamp(2.375rem, 1.5rem + 3.3vw, 4.125rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+h1 b { font-weight: 700; }
+
+h2 {
+  max-width: 21ch;
+  font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.875rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Maiuscole spaziate, come le scritte del timbro. Il punto è quello
+   che nel timbro separa il nome da "Bed & Breakfast". */
+.occhiello,
+.sottotitolo {
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.occhiello { display: flex; align-items: baseline; gap: .9em; }
+.occhiello::before {
+  content: "";
+  flex: none;
+  width: .375rem;
+  height: .375rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-.1em);
+}
+.occhiello--piano::before { content: none; }
+
+.attacco {
+  max-width: 33ch;
+  font-size: clamp(1.1875rem, 1.1rem + .45vw, 1.375rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.prosa { display: grid; gap: 1em; max-width: 34rem; }
+.prosa p { text-wrap: pretty; }
+
+/* ───────── Impianto ───────── */
+
+.dentro {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: var(--gronda);
+}
+
+.fascia { padding-block: calc(var(--respiro) / 2); }
+.fascia:last-child { padding-bottom: var(--respiro); }
+
+.fascia--perla {
+  --velatura: var(--avorio);
+  margin-block: calc(var(--respiro) / 4);
+  padding-block: calc(var(--respiro) * .75);
+  background: var(--perla);
+}
+
+section { scroll-margin-top: 4.5rem; }
+
+.titolo {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.titolo__sotto { max-width: 36rem; color: var(--marrone-tenue); text-wrap: pretty; }
+
+.sottotitolo {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.sottotitolo::after { content: ""; flex: 1; height: 1px; background: var(--filo); }
+
+/* ───────── Pulsante ─────────
+   La linea è sopra, la tinta miele sta sotto, spostata. Al passaggio
+   del puntatore la tinta va a registro e riempie il pulsante. */
+
+.pulsante {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  min-height: 3rem;
+  padding: .75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--marrone);
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pulsante::before,
+.pulsante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+.pulsante::before {
+  background: var(--miele);
+  transform: translate(var(--scarto), var(--scarto));
+  transition: transform .12s ease-out;
+}
+.pulsante::after { border: var(--tratto) solid var(--marrone); }
+.pulsante:hover::before,
+.pulsante:focus-visible::before { transform: none; }
+.pulsante:active { transform: translate(1px, 1px); }
+.pulsante[aria-disabled="true"] { color: var(--marrone-tenue); pointer-events: none; }
+.pulsante[aria-disabled="true"]::before { background: transparent; }
+.pulsante[aria-disabled="true"]::after { border-style: dashed; border-color: var(--filo-forte); }
+
+/* Rimando: collegamento di testo con freccia */
+.rimando {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: var(--tratto);
+  text-decoration-color: var(--filo-forte);
+  text-underline-offset: .32em;
+  cursor: pointer;
+}
+.rimando:hover { text-decoration-color: currentColor; }
+.segno { flex: none; width: 1rem; height: 1rem; transition: transform .12s ease-out; }
+.rimando:hover .segno { transform: translateX(3px); }
+.pulsante .segno { width: .875rem; height: .875rem; }
+
+/* ───────── Icone ───────── */
+
+.icona { flex: none; width: 3rem; height: 3rem; color: var(--marrone); overflow: visible; }
+
+/* ───────── Fotografie ─────────
+   La foto è la "linea", la tinta sta sotto, sfalsata. Finché il file
+   non c'è, resta una cornice vuota con il nome del file atteso. */
+
+.foto { --scarto-foto: .625rem; position: relative; }
+.foto__lastra {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--formato, 3 / 2);
+  max-width: 100%;
+}
+.foto__lastra::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--velatura);
+  transform: translate(var(--scarto-foto), calc(var(--scarto-foto) * 1.1));
+}
+.foto__vista {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 .5625rem, rgba(74, 56, 43, .07) .5625rem .625rem),
+    var(--avorio);
+}
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.js .foto img { opacity: 0; }
+.js .foto--ok img { opacity: 1; }
+.foto--ok .foto__vista { border-color: transparent; background: var(--lino); }
+.foto--ok .foto__nota { display: none; }
+
+.foto__nota {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .25rem;
+  padding: 1rem;
+  font-size: .8125rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--marrone-tenue);
+}
+.foto__nota b {
+  font-size: .6875rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--marrone);
+}
+.foto__nota i { font-style: normal; }
+html:not(.js) .foto__nota { display: none; }
+
+.foto figcaption {
+  margin-top: 1.375rem;
+  font-size: .875rem;
+  color: var(--marrone-tenue);
+}
+
+/* Oblò: la foto d'apertura è tonda, come il timbro. */
+.foto--oblo { width: min(100%, 25rem); justify-self: end; padding: .875rem; }
+.foto--oblo .foto__lastra { border-radius: 50%; }
+.foto--oblo .foto__lastra::after {
+  content: "";
+  position: absolute;
+  inset: -.875rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.foto--oblo .foto__lastra::before { transform: translate(.875rem, 1rem); }
+
+/* ───────── Fianco (barra in alto sugli schermi stretti) ───────── */
+
+.fianco {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem var(--gronda);
+  border-bottom: 1px solid var(--filo);
+  background: var(--avorio);
+}
+.fianco__timbro { display: none; }
+.fianco__marchio {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  text-decoration: none;
+}
+.fianco__simbolo { width: 3rem; height: 3rem; }
+.fianco__nome {
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fianco__apri {
+  min-height: 2.75rem;
+  padding: .5rem 1.125rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 999px;
+  background: none;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.fianco__apri[aria-expanded="true"] { background: var(--miele); }
+
+.fianco__menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  display: none;
+  padding: 1.25rem var(--gronda) 2rem;
+  border-bottom: 1px solid var(--filo);
+  background: var(--avorio);
+}
+.menu-aperto .fianco__menu { display: block; }
+html:not(.js) .fianco { position: static; flex-wrap: wrap; }
+html:not(.js) .fianco__apri { display: none; }
+html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%; padding-inline: 0; border: 0; }
+
+.indice { display: grid; gap: .125rem; }
+.indice a {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: .5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+/* Segnaposto dell'indice: un punto vuoto che si riempie sulla sezione in vista. */
+.indice a::before {
+  content: "";
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 50%;
+}
+.indice a:hover::before { background: var(--miele); }
+.indice a[aria-current="true"] { font-weight: 700; }
+.indice a[aria-current="true"]::before { background: var(--marrone); }
+
+.fianco__piede { display: grid; justify-items: start; gap: 1.25rem; margin-top: 1.5rem; }
+.fianco__contatti { font-size: .9375rem; line-height: 1.7; }
+.fianco__contatti a { text-decoration-color: var(--filo-forte); }
+.fianco__contatti a:hover { text-decoration-color: currentColor; }
+
+/* ───────── Apertura ───────── */
+
+.apertura { padding-block: clamp(2.5rem, 6vw, 5rem) calc(var(--respiro) / 2); }
+.apertura__griglia { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
+.apertura__testo { display: grid; justify-items: start; gap: 1.5rem; }
+.apertura__timbro { width: 10.5rem; height: 10.5rem; margin: 0 0 .75rem -.3125rem; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: .5rem; }
+
+/* Conti: i numeri della casa in cerchi con la velatura sfalsata. */
+.conti {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--filo);
+}
+.conti li { display: flex; align-items: center; gap: .875rem; }
+.conto {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+}
+.conto::before,
+.conto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+}
+.conto::before { background: var(--velatura); transform: translate(.25rem, .28rem); }
+.conto::after { border: var(--tratto) solid var(--marrone); }
+.conto__voce { font-size: .9375rem; line-height: 1.3; }
+
+/* ───────── La casa ───────── */
+
+.casa__griglia { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+.casa__foto {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+.casa__foto .foto:last-child { margin-top: clamp(2rem, 6vw, 4.5rem); }
+
+#casa .sottotitolo { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+
+.dotazioni {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+.dotazioni li { display: flex; align-items: center; gap: 1rem; }
+.dotazioni span { font-size: .9375rem; line-height: 1.35; color: var(--marrone-tenue); }
+.dotazioni b { display: block; font-size: 1.0625rem; color: var(--marrone); }
+
+/* ───────── Le stanze ───────── */
+
+.stanze { display: grid; gap: 3.5rem clamp(1.75rem, 3.5vw, 2.75rem); }
+.stanza { display: grid; align-content: start; justify-items: start; gap: 1.125rem; }
+.stanza .foto { width: 100%; margin-bottom: .875rem; }
+
+/* Scheda: voce, puntini, valore. Come un listino. */
+.scheda { display: grid; gap: .375rem; width: 100%; font-size: 1rem; }
+.scheda div { display: flex; align-items: baseline; }
+.scheda div::after {
+  content: "";
+  flex: 1;
+  order: 2;
+  min-width: 1rem;
+  margin: 0 .5rem;
+  border-bottom: var(--tratto) dotted var(--filo-forte);
+  transform: translateY(-.28em);
+}
+.scheda dt { order: 1; flex: none; color: var(--marrone-tenue); }
+.scheda dd { order: 3; flex: 0 1 auto; font-weight: 700; text-align: right; }
+
+/* Riquadro: carta avorio con filo marrone, tinta sfalsata sotto. */
+.riquadro { position: relative; }
+.riquadro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--velatura);
+  transform: translate(.625rem, .6875rem);
+}
+.riquadro__carta {
+  position: relative;
+  border: var(--tratto) solid var(--marrone);
+  background: var(--avorio);
+}
+.riquadro--intero { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.riquadro--intero .riquadro__carta {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+.riquadro--intero .riquadro__carta > div { display: grid; align-content: start; justify-items: start; gap: 1rem; }
+.riquadro--intero h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); max-width: 22ch; }
+.riquadro__lato p { max-width: 30rem; text-wrap: pretty; }
+
+/* ───────── La colazione ───────── */
+
+.colazione { display: grid; align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
+.colazione .titolo { margin-bottom: 1.75rem; }
+.nota-icona {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--filo);
+  font-size: .9375rem;
+  line-height: 1.35;
+}
+
+/* ───────── Dove siamo ───────── */
+
+.dove__griglia { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+.dove__arrivo { display: grid; align-content: start; justify-items: start; gap: 1.5rem; }
+.recapito { display: flex; align-items: center; gap: 1rem; }
+.recapito address { font-size: 1.375rem; line-height: 1.3; }
+
+.luoghi { border-bottom: 1px solid var(--filo); }
+.luoghi div {
+  display: grid;
+  gap: .25rem 1.5rem;
+  padding: .875rem 0;
+  border-top: 1px solid var(--filo);
+}
+.luoghi dt { font-weight: 700; }
+.luoghi dd { text-wrap: pretty; }
+
+/* ───────── Richiesta ───────── */
+
+.richiesta__griglia { display: grid; align-items: start; gap: clamp(2.5rem, 6vw, 4.5rem); }
+
+.modulo { display: grid; gap: 1.75rem; }
+.campi-due { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+.campo > label,
+.campo > legend,
+.campo__nome {
+  display: block;
+  margin-bottom: .625rem;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.campo__facoltativo { margin-left: .5em; font-weight: 400; letter-spacing: .08em; color: var(--marrone-tenue); }
+
+.casella {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: .5625rem 1.125rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 1.5rem;
+  background: var(--avorio);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.casella::placeholder { color: var(--marrone-tenue); opacity: .75; }
+.casella--alta { min-height: 6.5rem; border-radius: 1.25rem; resize: vertical; }
+/* Campo attivo: compare la velatura miele, come sotto i pulsanti. */
+.casella:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 .5px var(--marrone), var(--scarto) var(--scarto) 0 var(--miele);
+}
+.casella[aria-invalid="true"] { border-style: dashed; }
+input[type="date"].casella { font-variant-numeric: tabular-nums; }
+
+/* Scelta della stanza: pastiglie con il punto del timbro. */
+.scelte { display: flex; flex-wrap: wrap; gap: .625rem .75rem; }
+.scelta { position: relative; display: inline-flex; }
+.scelta input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.scelta span {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  padding: .5rem 1.125rem .5rem .875rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.scelta span::before {
+  content: "";
+  flex: none;
+  width: .625rem;
+  height: .625rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 50%;
+}
+.scelta input:hover + span { box-shadow: .1875rem .1875rem 0 var(--miele); }
+.scelta input:checked + span { background: var(--miele); font-weight: 700; box-shadow: none; }
+.scelta input:checked + span::before { background: var(--marrone); }
+.scelta input:focus-visible + span { outline: 2px solid var(--marrone); outline-offset: 3px; }
+
+.contatore { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.contatore button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0 .1em;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 50%;
+  background: none;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.contatore button:hover:not(:disabled) { background: var(--miele); }
+.contatore button:disabled { border-style: dashed; border-color: var(--filo-forte); color: var(--filo-forte); cursor: default; }
+.contatore output {
+  min-width: 2.5rem;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.contatore__nota { margin-left: .5rem; font-size: .875rem; color: var(--marrone-tenue); }
+
+/* Biglietto: il messaggio pronto, su carta con la velatura miele. */
+.biglietto { --velatura: var(--miele); display: grid; gap: 1.75rem; }
+.biglietto__carta {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 1.875rem);
+  border: var(--tratto) solid var(--marrone);
+  background: var(--avorio);
+  box-shadow: .625rem .6875rem 0 var(--velatura);
+}
+.biglietto__testo { font-size: 1.0625rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.biglietto__avviso { padding-left: 1rem; border-left: var(--tratto) solid var(--marrone); font-size: .9375rem; line-height: 1.4; }
+.biglietto__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1.5rem .3125rem .3125rem 0;
+  border-top: var(--tratto) dotted var(--filo-forte);
+}
+.biglietto__altro { font-size: .9375rem; color: var(--marrone-tenue); }
+.biglietto__altro .rimando { font-size: inherit; color: var(--marrone); }
+
+/* ───────── Piede ───────── */
+
+.piede { background: var(--marrone); color: var(--avorio); }
+.piede__dentro {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5rem) var(--gronda) 2rem;
+}
+.piede__timbro { width: 11rem; height: 11rem; }
+.piede__colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem 2.5rem; }
+.piede__colonne > div { display: grid; align-content: start; gap: .75rem; }
+.piede__colonne p, .piede__colonne address { line-height: 1.7; }
+.piede a { text-decoration-color: rgba(248, 244, 236, .45); }
+.piede a:hover { text-decoration-color: currentColor; }
+.piede :focus-visible { outline-color: var(--avorio); }
+.piede__note {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(248, 244, 236, .25);
+  font-size: .8125rem;
+  letter-spacing: .04em;
+}
+
+/* ───────── Da 720 px ───────── */
+
+@media (min-width: 45rem) {
+  .apertura__griglia { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+  .conti { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .casa__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .stanze { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .riquadro--intero .riquadro__carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 2.5rem; }
+  .colazione { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .dove__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .luoghi div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+  .richiesta__griglia { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .biglietto { position: sticky; top: 5.5rem; }
+  .piede__dentro { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 2.5rem clamp(2.5rem, 6vw, 5rem); }
+  .piede__note { grid-column: 1 / -1; }
+}
+
+/* ───────── Da 1100 px: il fianco ───────── */
+
+@media (min-width: 68.75rem) {
+  .pagina { display: grid; grid-template-columns: var(--fianco) minmax(0, 1fr); }
+
+  .fianco,
+  html:not(.js) .fianco {
+    position: sticky;
+    top: 0;
+    z-index: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding: 3rem 3rem 2.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--filo);
+    overflow-y: auto;
+  }
+  /* Il cerchio del timbro è 5 px dentro il suo riquadro: lo riallineo al testo. */
+  .fianco__timbro { display: block; width: 11rem; height: 11rem; margin-left: -.3125rem; }
+  .fianco__simbolo, .fianco__nome, .fianco__apri { display: none; }
+  .fianco__marchio { display: block; }
+  .fianco__menu,
+  html:not(.js) .fianco__menu {
+    position: static;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: 3rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .fianco__piede { margin-top: auto; padding-top: 2rem; }
+
+  .apertura__timbro { display: none; }
+  .apertura { padding-top: clamp(4rem, 7vw, 6.5rem); }
+  section { scroll-margin-top: 0; }
+  .biglietto { top: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media print {
+  .fianco, .salta, .biglietto__azioni { display: none; }
+  .pagina { display: block; }
+}

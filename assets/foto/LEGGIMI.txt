@@ -1,0 +1,17 @@
+FOTOGRAFIE
+
+Mettete qui le foto con questi nomi esatti: la pagina le mostra da sola,
+senza toccare il codice. Finché un file manca, al suo posto resta una
+cornice vuota con il nome atteso.
+
+  villa.jpg                 quadrata, almeno 1200 x 1200   (apertura, ritaglio tondo)
+  salone.jpg                orizzontale 3:2, 1600 x 1067
+  giardino.jpg              verticale 4:5, 1200 x 1500
+  stanza-terrazzo.jpg       verticale 4:5, 1200 x 1500
+  stanza-due-letti.jpg      verticale 4:5, 1200 x 1500
+  stanza-matrimoniale.jpg   verticale 4:5, 1200 x 1500
+  colazione.jpg             orizzontale 4:3, 1600 x 1200
+
+Le foto vengono ritagliate al centro per riempire la cornice: tenete il
+soggetto lontano dai bordi. Per villa.jpg il soggetto va al centro, perché
+il ritaglio è tondo. JPG compressi intorno a 200-300 KB l'uno.
