@@ -87,6 +87,9 @@
       <g style="fill:var(--velatura,#EAE2D3)" transform="translate(2.5 2.5)"><path d="M7 11h34v22H23l-9 8v-8H7z"/></g>
       <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h34v22H23l-9 8v-8H7z"/><path d="M14 19h20M14 25h12"/></g>
     </symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24">
+      <path d="M6.5 3.5h3l1.5 4-2 1.6a10.5 10.5 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2 2A14.5 14.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
     <symbol id="i-freccia" viewBox="0 0 16 16">
       <path d="M2.5 8h11M9.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
@@ -117,7 +120,7 @@
         </ul>
       </nav>
       <div class="fianco__piede">
-        <a class="pulsante" href="#richiesta">Disponibilità</a>
+        <a class="pulsante pulsante--pieno" href="#richiesta">Disponibilità</a>
         <p class="fianco__contatti">
           <a href="tel:+393381505566">338 150 5566</a><br>
           <a href="mailto:levitterelle@gmail.com">levitterelle@gmail.com</a>
@@ -130,15 +133,19 @@
 
     <!-- ───────── Apertura ───────── -->
     <section class="apertura" id="inizio">
+      <div class="striscia">
+        <div class="dentro">
+          <p class="occhiello">Bed &amp; Breakfast · Ciano di Zocca, Modena</p>
+          <p class="striscia__lato">Colazione compresa · Parcheggio gratuito</p>
+        </div>
+      </div>
       <div class="dentro">
         <div class="apertura__griglia">
           <div class="apertura__testo">
-            <img class="apertura__timbro" src="assets/logo/timbro-colore.svg" width="168" height="168" alt="Le Vitterelle, Bed &amp; Breakfast">
-            <p class="occhiello">Bed &amp; Breakfast · Ciano di Zocca, Modena</p>
             <h1><b>Tre stanze</b> in una villa, tra le prime colline modenesi.</h1>
             <p class="attacco">Un appartamento per gli ospiti, con il salone, la cucina, il giardino e la terrazza. Al mattino vi aspetta la colazione.</p>
             <div class="azioni">
-              <a class="pulsante" href="#richiesta">Chiedi disponibilità</a>
+              <a class="pulsante pulsante--pieno" href="#richiesta">Chiedi disponibilità</a>
               <a class="rimando" href="#stanze">Guarda le stanze <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
             </div>
           </div>
@@ -152,6 +159,12 @@
           </figure>
         </div>
 
+      </div>
+    </section>
+
+    <!-- I numeri della casa, su fondo grigio perla -->
+    <div class="fascia-conti">
+      <div class="dentro">
         <ul class="conti" aria-label="La casa in breve">
           <li><span class="conto">3</span><span class="conto__voce">stanze<br>per gli ospiti</span></li>
           <li><span class="conto">2</span><span class="conto__voce">bagni<br>con bidet</span></li>
@@ -160,7 +173,7 @@
           <li><span class="conto">20</span><span class="conto__voce">minuti<br>dall’A1</span></li>
         </ul>
       </div>
-    </section>
+    </div>
 
     <!-- ───────── La casa ───────── -->
     <section class="fascia" id="casa" data-sezione>
@@ -424,6 +437,12 @@
     </section>
 
   </main>
+</div>
+
+<!-- Barra delle azioni: solo su telefono e tablet, sempre a portata di pollice. -->
+<div class="barra-azioni">
+  <a class="pulsante pulsante--pieno" href="#richiesta">Chiedi disponibilità</a>
+  <a class="tondo" href="tel:+393381505566" aria-label="Chiama il 338 150 5566"><svg aria-hidden="true"><use href="#i-telefono"/></svg></a>
 </div>
 
 <footer class="piede">

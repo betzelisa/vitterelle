@@ -63,6 +63,20 @@
     sezioni.forEach((s) => osserva.observe(s));
   }
 
+  /* ── Barra delle azioni: visibile solo quando non c'è già un modo di chiedere ── */
+
+  if ('IntersectionObserver' in window) {
+    const zone = [uno('.apertura .azioni'), uno('#richiesta'), uno('.piede')].filter(Boolean);
+    const viste = new Set();
+    const guarda = new IntersectionObserver((eventi) => {
+      eventi.forEach((e) => (e.isIntersecting ? viste.add(e.target) : viste.delete(e.target)));
+      radice.classList.toggle('barra-visibile', viste.size === 0);
+    });
+    zone.forEach((z) => guarda.observe(z));
+  } else {
+    radice.classList.add('barra-visibile');
+  }
+
   /* ── 4. Richiesta ────────────────────────────────────────────── */
 
   const modulo = uno('#modulo');

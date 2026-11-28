@@ -155,13 +155,22 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ───────── Tipografia ───────── */
 
 h1 {
-  font-size: clamp(2.375rem, 1.5rem + 3.3vw, 4.125rem);
+  font-size: clamp(2.5rem, 1.5rem + 3.3vw, 4.125rem);
   font-weight: 400;
   line-height: 1.06;
   letter-spacing: -.015em;
   text-wrap: balance;
 }
-h1 b { font-weight: 700; }
+/* Le parole in evidenza hanno sotto la tinta miele, sfalsata come nel logo. */
+h1 b { position: relative; isolation: isolate; font-weight: 700; white-space: nowrap; }
+h1 b::before {
+  content: "";
+  position: absolute;
+  inset: .16em -.14em .04em -.1em;
+  z-index: -1;
+  background: var(--miele);
+  transform: translate(.09em, .1em);
+}
 
 h2 {
   max-width: 21ch;
@@ -290,6 +299,14 @@ section { scroll-margin-top: 4.5rem; }
 .pulsante:hover::before,
 .pulsante:focus-visible::before { transform: none; }
 .pulsante:active { transform: translate(1px, 1px); }
+/* Pieno: il pulsante principale. La faccia marrone scivola sulla tinta, come un timbro che scende. */
+.pulsante--pieno { color: var(--avorio); }
+.pulsante--pieno::after { background: var(--marrone); }
+.pulsante--pieno:hover,
+.pulsante--pieno:focus-visible { transform: translate(var(--scarto), var(--scarto)); }
+.pulsante--pieno:active { transform: translate(calc(var(--scarto) + 1px), calc(var(--scarto) + 1px)); }
+.pulsante--pieno:focus-visible { outline-offset: 5px; }
+
 .pulsante[aria-disabled="true"] { color: var(--marrone-tenue); pointer-events: none; }
 .pulsante[aria-disabled="true"]::before { background: transparent; }
 .pulsante[aria-disabled="true"]::after { border-style: dashed; border-color: var(--filo-forte); }
@@ -299,6 +316,7 @@ section { scroll-margin-top: 4.5rem; }
   display: inline-flex;
   align-items: center;
   gap: .5rem;
+  min-height: 2.75rem;
   padding: .25rem 0;
   border: 0;
   background: none;
@@ -465,7 +483,7 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   display: flex;
   align-items: center;
   gap: .875rem;
-  padding: .5rem 0;
+  padding: .6875rem 0;
   font-size: 1.125rem;
   line-height: 1.3;
   text-decoration: none;
@@ -490,10 +508,33 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
 
 /* ───────── Apertura ───────── */
 
-.apertura { padding-block: clamp(2.5rem, 6vw, 5rem) calc(var(--respiro) / 2); }
-.apertura__griglia { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
-.apertura__testo { display: grid; justify-items: start; gap: 1.5rem; }
-.apertura__timbro { width: 10.5rem; height: 10.5rem; margin: 0 0 .75rem -.3125rem; }
+/* La palette si vede subito: campo lino, fascia grigio perla, tinta miele,
+   pulsante marrone, accanto all'avorio della barra o del fianco. */
+.apertura { --velatura: var(--miele); background: var(--lino); }
+
+/* Striscia grigio perla in testa: dove siamo e cosa è compreso. */
+.striscia { background: var(--perla); }
+.striscia .dentro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 2rem;
+  padding-block: .8125rem;
+}
+.striscia .occhiello { gap: .7em; font-size: .6875rem; letter-spacing: .11em; }
+.striscia__lato { display: none; font-size: .875rem; line-height: 1.4; }
+
+.apertura__griglia { display: grid; gap: 2.25rem; padding-top: 2rem; }
+.apertura__testo { display: grid; justify-items: start; gap: 1.375rem; }
+/* Su telefono la foto tonda sta a cavallo tra il lino e il grigio perla. */
+.apertura .foto--oblo { z-index: 1; width: min(80%, 19rem); margin-bottom: -6rem; }
+
+.fascia-conti {
+  --velatura: var(--miele);
+  padding-block: 8.75rem 2.75rem;
+  background: var(--perla);
+}
 .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: .5rem; }
 
 /* Conti: i numeri della casa in cerchi con la velatura sfalsata. */
@@ -501,9 +542,6 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem 1rem;
-  margin-top: clamp(3rem, 7vw, 5rem);
-  padding-top: 2rem;
-  border-top: 1px solid var(--filo);
 }
 .conti li { display: flex; align-items: center; gap: .875rem; }
 .conto {
@@ -588,7 +626,7 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   border: var(--tratto) solid var(--marrone);
   background: var(--avorio);
 }
-.riquadro--intero { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.riquadro--intero { --velatura: var(--miele); margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .riquadro--intero .riquadro__carta {
   display: grid;
   gap: 1.75rem;
@@ -670,7 +708,8 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   box-shadow: inset 0 0 0 .5px var(--marrone), var(--scarto) var(--scarto) 0 var(--miele);
 }
 .casella[aria-invalid="true"] { border-style: dashed; }
-input[type="date"].casella { font-variant-numeric: tabular-nums; }
+input[type="date"].casella { min-width: 0; text-align: left; font-variant-numeric: tabular-nums; }
+input[type="date"].casella::-webkit-date-and-time-value { text-align: left; }
 
 /* Scelta della stanza: pastiglie con il punto del timbro. */
 .scelte { display: flex; flex-wrap: wrap; gap: .625rem .75rem; }
@@ -774,10 +813,83 @@ input[type="date"].casella { font-variant-numeric: tabular-nums; }
   letter-spacing: .04em;
 }
 
+.piede__colonne a { display: inline-block; padding-block: .1875rem; }
+
+/* ───────── Barra delle azioni (telefono e tablet) ─────────
+   Compare quando il pulsante dell'apertura esce dallo schermo e si
+   toglie sul modulo e sul piede, per non coprirli. */
+
+.barra-azioni {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: .625rem calc(var(--gronda) + var(--scarto)) calc(.75rem + env(safe-area-inset-bottom, 0px)) var(--gronda);
+  border-top: 1px solid var(--filo);
+  background: var(--avorio);
+}
+.barra-azioni .pulsante { flex: 1; }
+.js .barra-azioni { display: none; }
+.js.barra-visibile .barra-azioni { display: flex; }
+html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
+
+.tondo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: var(--tratto) solid var(--marrone);
+  border-radius: 50%;
+  box-shadow: .1875rem .1875rem 0 var(--miele);
+}
+.tondo svg { width: 1.25rem; height: 1.25rem; }
+
+/* ───────── Sotto i 720 px: le stanze si sfogliano di lato ───────── */
+
+@media (max-width: 44.99rem) {
+  .stanze {
+    display: flex;
+    gap: 1.5rem;
+    margin-inline: calc(var(--gronda) * -1);
+    padding: 0 var(--gronda) 1rem;
+    overflow-x: auto;
+    counter-reset: stanza;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gronda);
+    scrollbar-width: thin;
+    scrollbar-color: var(--filo-forte) transparent;
+  }
+  .stanza { flex: 0 0 78%; counter-increment: stanza; scroll-snap-align: start; }
+  .stanza h3::before {
+    content: counter(stanza) " di 3";
+    display: block;
+    margin-bottom: .375rem;
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--marrone-tenue);
+  }
+}
+
 /* ───────── Da 720 px ───────── */
 
 @media (min-width: 45rem) {
-  .apertura__griglia { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+  .striscia .occhiello { gap: .9em; font-size: .75rem; letter-spacing: .22em; }
+  .striscia__lato { display: block; }
+  .apertura__griglia {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  .apertura .foto--oblo { width: min(100%, 25rem); margin-bottom: 0; }
+  .fascia-conti { padding-block: 2.5rem 2.75rem; }
   .conti { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .casa__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
   .stanze { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -830,8 +942,9 @@ input[type="date"].casella { font-variant-numeric: tabular-nums; }
   }
   .fianco__piede { margin-top: auto; padding-top: 2rem; }
 
-  .apertura__timbro { display: none; }
-  .apertura { padding-top: clamp(4rem, 7vw, 6.5rem); }
+  .indice a { padding-block: .5rem; }
+  .barra-azioni, .js.barra-visibile .barra-azioni { display: none; }
+  html:not(.js) .piede__dentro { padding-bottom: 2rem; }
   section { scroll-margin-top: 0; }
   .biglietto { top: 2.5rem; }
 }
@@ -841,6 +954,6 @@ input[type="date"].casella { font-variant-numeric: tabular-nums; }
 }
 
 @media print {
-  .fianco, .salta, .biglietto__azioni { display: none; }
+  .fianco, .salta, .biglietto__azioni, .barra-azioni { display: none !important; }
   .pagina { display: block; }
 }

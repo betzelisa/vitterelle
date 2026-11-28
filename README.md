@@ -19,6 +19,10 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
   la linea marrone) torna su foto, pulsanti, icone, riquadri e campi del modulo.
 - **Forme**: tondo ciò che si tocca (pulsanti, scelte, contatore), squadrato ciò che
   si guarda (foto, riquadri). La foto d'apertura è tonda come il timbro.
+- **Palette**: nella prima schermata ci sono tutti e cinque i colori: striscia grigio
+  perla, campo lino, tinta miele, pulsante marrone, avorio di barra e fianco.
+- **Telefono**: barra delle azioni in basso (richiesta e chiamata), stanze da sfogliare
+  di lato, aree da toccare di almeno 44 px.
 - **Movimento**: nessuna animazione di scorrimento. L'unico movimento è la tinta che
   va a registro al passaggio del puntatore.
 - **Brand**: palette Lino, Bellota Text, timbro mai sotto i 160 px, simbolo mai sotto i 48.
