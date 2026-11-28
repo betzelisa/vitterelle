@@ -161,15 +161,16 @@ h1 {
   letter-spacing: -.015em;
   text-wrap: balance;
 }
-/* Le parole in evidenza hanno sotto la tinta miele, sfalsata come nel logo. */
+/* Le parole in evidenza: un filo di tinta miele alla base, sfalsato come nel logo. */
 h1 b { position: relative; isolation: isolate; font-weight: 700; white-space: nowrap; }
 h1 b::before {
   content: "";
   position: absolute;
-  inset: .16em -.14em .04em -.1em;
+  inset: auto -.04em .1em .04em;
   z-index: -1;
+  height: .26em;
   background: var(--miele);
-  transform: translate(.09em, .1em);
+  transform: translate(.05em, .05em);
 }
 
 h2 {
@@ -299,14 +300,6 @@ section { scroll-margin-top: 4.5rem; }
 .pulsante:hover::before,
 .pulsante:focus-visible::before { transform: none; }
 .pulsante:active { transform: translate(1px, 1px); }
-/* Pieno: il pulsante principale. La faccia marrone scivola sulla tinta, come un timbro che scende. */
-.pulsante--pieno { color: var(--avorio); }
-.pulsante--pieno::after { background: var(--marrone); }
-.pulsante--pieno:hover,
-.pulsante--pieno:focus-visible { transform: translate(var(--scarto), var(--scarto)); }
-.pulsante--pieno:active { transform: translate(calc(var(--scarto) + 1px), calc(var(--scarto) + 1px)); }
-.pulsante--pieno:focus-visible { outline-offset: 5px; }
-
 .pulsante[aria-disabled="true"] { color: var(--marrone-tenue); pointer-events: none; }
 .pulsante[aria-disabled="true"]::before { background: transparent; }
 .pulsante[aria-disabled="true"]::after { border-style: dashed; border-color: var(--filo-forte); }
@@ -377,35 +370,54 @@ section { scroll-margin-top: 4.5rem; }
 .js .foto img { opacity: 0; }
 .js .foto--ok img { opacity: 1; }
 .foto--ok .foto__vista { border-color: transparent; background: var(--lino); }
-.foto--ok .foto__nota { display: none; }
-
-.foto__nota {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: .25rem;
-  padding: 1rem;
-  font-size: .8125rem;
-  line-height: 1.35;
-  text-align: center;
-  color: var(--marrone-tenue);
-}
-.foto__nota b {
-  font-size: .6875rem;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--marrone);
-}
-.foto__nota i { font-style: normal; }
-html:not(.js) .foto__nota { display: none; }
+.js .foto--apribile img { cursor: zoom-in; }
 
 .foto figcaption {
   margin-top: 1.375rem;
   font-size: .875rem;
   color: var(--marrone-tenue);
 }
+
+.foto--larga { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* Galleria: sei foto, due per riga su telefono e tre da tablet in su. */
+.galleria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+.galleria .foto { --scarto-foto: .375rem; }
+.galleria figcaption { margin-top: .875rem; font-size: .8125rem; line-height: 1.3; }
+
+/* Visore: la foto toccata, grande, su un velo marrone. */
+.visore {
+  max-width: min(94vw, 76rem);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--avorio);
+  overflow: visible;
+}
+.visore::backdrop { background: rgba(74, 56, 43, .88); }
+.visore[open] { display: grid; justify-items: center; gap: .875rem; }
+.visore img { max-width: 100%; max-height: 78vh; width: auto; height: auto; background: var(--lino); }
+.visore p { font-size: .9375rem; line-height: 1.4; text-align: center; }
+.visore__chiudi {
+  min-height: 2.75rem;
+  padding: .5rem 1.25rem;
+  border: var(--tratto) solid var(--avorio);
+  border-radius: 999px;
+  background: none;
+  color: var(--avorio);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.visore__chiudi:hover { background: var(--avorio); color: var(--marrone); }
+.visore :focus-visible { outline-color: var(--avorio); }
 
 /* Oblò: la foto d'apertura è tonda, come il timbro. */
 .foto--oblo { width: min(100%, 25rem); justify-self: end; padding: .875rem; }
@@ -508,9 +520,9 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
 
 /* ───────── Apertura ───────── */
 
-/* La palette si vede subito: campo lino, fascia grigio perla, tinta miele,
-   pulsante marrone, accanto all'avorio della barra o del fianco. */
-.apertura { --velatura: var(--miele); background: var(--lino); }
+/* Fondo avorio. I colori ci sono subito, ma a piccoli tocchi: striscia grigio
+   perla, filo miele sotto il titolo, tinte diverse sotto la foto e i numeri. */
+.apertura { --velatura: var(--miele); }
 
 /* Striscia grigio perla in testa: dove siamo e cosa è compreso. */
 .striscia { background: var(--perla); }
@@ -527,14 +539,9 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
 
 .apertura__griglia { display: grid; gap: 2.25rem; padding-top: 2rem; }
 .apertura__testo { display: grid; justify-items: start; gap: 1.375rem; }
-/* Su telefono la foto tonda sta a cavallo tra il lino e il grigio perla. */
-.apertura .foto--oblo { z-index: 1; width: min(80%, 19rem); margin-bottom: -6rem; }
+.apertura .foto--oblo { width: min(82%, 20rem); }
 
-.fascia-conti {
-  --velatura: var(--miele);
-  padding-block: 8.75rem 2.75rem;
-  background: var(--perla);
-}
+.fascia-conti { padding-block: 2.5rem calc(var(--respiro) / 4); }
 .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: .5rem; }
 
 /* Conti: i numeri della casa in cerchi con la velatura sfalsata. */
@@ -542,7 +549,12 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--filo);
 }
+/* Ogni numero ha sotto una tinta diversa della palette. */
+.conti li:nth-child(2) { --velatura: var(--perla); }
+.conti li:nth-child(3) { --velatura: var(--miele); }
 .conti li { display: flex; align-items: center; gap: .875rem; }
 .conto {
   position: relative;
@@ -580,7 +592,7 @@ html:not(.js) .fianco__menu { position: static; display: block; flex-basis: 100%
 }
 .casa__foto .foto:last-child { margin-top: clamp(2rem, 6vw, 4.5rem); }
 
-#casa .sottotitolo { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+#casa .sottotitolo { margin-top: clamp(3.5rem, 7vw, 5rem); }
 
 .dotazioni {
   display: grid;
@@ -828,7 +840,7 @@ input[type="date"].casella::-webkit-date-and-time-value { text-align: left; }
   display: flex;
   align-items: center;
   gap: .875rem;
-  padding: .625rem calc(var(--gronda) + var(--scarto)) calc(.75rem + env(safe-area-inset-bottom, 0px)) var(--gronda);
+  padding: .625rem calc(var(--gronda) + var(--scarto)) calc(.8125rem + env(safe-area-inset-bottom, 0px)) var(--gronda);
   border-top: 1px solid var(--filo);
   background: var(--avorio);
 }
@@ -888,11 +900,12 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
     gap: clamp(2.5rem, 6vw, 4rem);
     padding-block: clamp(3rem, 6vw, 4.5rem);
   }
-  .apertura .foto--oblo { width: min(100%, 25rem); margin-bottom: 0; }
-  .fascia-conti { padding-block: 2.5rem 2.75rem; }
+  .apertura .foto--oblo { width: min(100%, 25rem); }
+  .fascia-conti { padding-top: 0; }
   .conti { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .casa__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
   .stanze { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .galleria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 3vw, 2.25rem); }
   .riquadro--intero .riquadro__carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 2.5rem; }
   .colazione { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .dove__griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -954,6 +967,6 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
 }
 
 @media print {
-  .fianco, .salta, .biglietto__azioni, .barra-azioni { display: none !important; }
+  .fianco, .salta, .biglietto__azioni, .barra-azioni, .visore { display: none !important; }
   .pagina { display: block; }
 }

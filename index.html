@@ -120,7 +120,7 @@
         </ul>
       </nav>
       <div class="fianco__piede">
-        <a class="pulsante pulsante--pieno" href="#richiesta">Disponibilità</a>
+        <a class="pulsante" href="#richiesta">Disponibilità</a>
         <p class="fianco__contatti">
           <a href="tel:+393381505566">338 150 5566</a><br>
           <a href="mailto:levitterelle@gmail.com">levitterelle@gmail.com</a>
@@ -145,15 +145,14 @@
             <h1><b>Tre stanze</b> in una villa, tra le prime colline modenesi.</h1>
             <p class="attacco">Un appartamento per gli ospiti, con il salone, la cucina, il giardino e la terrazza. Al mattino vi aspetta la colazione.</p>
             <div class="azioni">
-              <a class="pulsante pulsante--pieno" href="#richiesta">Chiedi disponibilità</a>
+              <a class="pulsante" href="#richiesta">Chiedi disponibilità</a>
               <a class="rimando" href="#stanze">Guarda le stanze <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
             </div>
           </div>
           <figure class="foto foto--oblo" style="--formato:1/1">
             <span class="foto__lastra">
               <span class="foto__vista">
-                <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>villa.jpg<i>La villa vista dal giardino</i></span>
-                <img src="assets/foto/villa.jpg" alt="La villa de Le Vitterelle vista dal giardino" width="900" height="900">
+                <img src="assets/foto/villa.jpg" srcset="assets/foto/villa-800.jpg 800w, assets/foto/villa.jpg 989w" sizes="(min-width: 45rem) 25rem, 80vw" alt="La villa de Le Vitterelle vista dal cancello" width="989" height="989">
               </span>
             </span>
           </figure>
@@ -194,8 +193,7 @@
             <figure class="foto" style="--formato:3/2">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>salone.jpg<i>Il salone comune</i></span>
-                  <img src="assets/foto/salone.jpg" alt="Il salone comune" width="1200" height="800" loading="lazy">
+                  <img src="assets/foto/salone.jpg" srcset="assets/foto/salone-800.jpg 800w, assets/foto/salone.jpg 1400w" sizes="(min-width: 45rem) 34vw, 58vw" alt="Il salone con il tavolo da pranzo e la porta sulla terrazza" width="1400" height="934" loading="lazy">
                 </span>
               </span>
               <figcaption>Il salone</figcaption>
@@ -203,11 +201,10 @@
             <figure class="foto" style="--formato:4/5">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>giardino.jpg<i>Il giardino</i></span>
-                  <img src="assets/foto/giardino.jpg" alt="Il giardino della villa" width="800" height="1000" loading="lazy">
+                  <img src="assets/foto/salotto.jpg" srcset="assets/foto/salotto-800.jpg 800w, assets/foto/salotto.jpg 1040w" sizes="(min-width: 45rem) 22vw, 38vw" alt="L’angolo salotto con il divano e la libreria" width="1040" height="1300" loading="lazy">
                 </span>
               </span>
-              <figcaption>Il giardino</figcaption>
+              <figcaption>Il salotto</figcaption>
             </figure>
           </div>
         </div>
@@ -223,6 +220,70 @@
           <li><svg class="icona" aria-hidden="true"><use href="#i-wifi"/></svg><span><b>Wi‑Fi</b>gratuito</span></li>
           <li><svg class="icona" aria-hidden="true"><use href="#i-parcheggio"/></svg><span><b>Parcheggio</b>privato e gratuito</span></li>
         </ul>
+
+        <h3 class="sottotitolo">La casa in immagini</h3>
+        <ul class="galleria">
+          <li>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/facciata.jpg" srcset="assets/foto/facciata-800.jpg 800w, assets/foto/facciata.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La facciata della villa sul giardino" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>La facciata sul giardino</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/giardino.jpg" srcset="assets/foto/giardino-800.jpg 800w, assets/foto/giardino.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Il gazebo in giardino con la tavola apparecchiata" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>Il gazebo in giardino</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/salone-2.jpg" srcset="assets/foto/salone-2-800.jpg 800w, assets/foto/salone-2.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Il salone visto dall’ingresso" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>Il salone</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/cucina.jpg" srcset="assets/foto/cucina-800.jpg 800w, assets/foto/cucina.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Il piano cottura e la moka in cucina" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>La cucina</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/bagno.jpg" srcset="assets/foto/bagno-800.jpg 800w, assets/foto/bagno.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="Uno dei due bagni, con bidet" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>Uno dei due bagni</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="--formato:4/3">
+              <span class="foto__lastra">
+                <span class="foto__vista">
+                  <img src="assets/foto/stanza-matrimoniale-2.jpg" srcset="assets/foto/stanza-matrimoniale-2-800.jpg 800w, assets/foto/stanza-matrimoniale-2.jpg 1400w" sizes="(min-width: 45rem) 28vw, 46vw" alt="La stanza matrimoniale con lo scrittoio" width="1400" height="1050" loading="lazy">
+                </span>
+              </span>
+              <figcaption>La stanza matrimoniale</figcaption>
+            </figure>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -234,14 +295,14 @@
           <h2>Tre stanze, una alla volta o tutte insieme.</h2>
         </header>
 
-        <!-- DA VERIFICARE: nomi, letti e dotazioni di ogni stanza con gli annunci Airbnb -->
+        <!-- DA VERIFICARE: nomi, letti e dotazioni di ogni stanza con gli annunci Airbnb.
+             Manca una foto della stanza con terrazzo: per ora c’è il terrazzo. -->
         <ul class="stanze">
           <li class="stanza">
-            <figure class="foto" style="--formato:4/5">
+            <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>stanza-terrazzo.jpg<i>Stanza con terrazzo</i></span>
-                  <img src="assets/foto/stanza-terrazzo.jpg" alt="La stanza con terrazzo privato" width="800" height="1000" loading="lazy">
+                  <img src="assets/foto/stanza-terrazzo.jpg" srcset="assets/foto/stanza-terrazzo-800.jpg 800w, assets/foto/stanza-terrazzo.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="Il terrazzo coperto, con la vista sulle colline" width="1400" height="1050" loading="lazy">
                 </span>
               </span>
             </figure>
@@ -254,11 +315,10 @@
             <a class="rimando" href="#richiesta" data-scegli="terrazzo">Chiedi per questa stanza <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
           </li>
           <li class="stanza">
-            <figure class="foto" style="--formato:4/5">
+            <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>stanza-due-letti.jpg<i>Stanza con due letti</i></span>
-                  <img src="assets/foto/stanza-due-letti.jpg" alt="La stanza con due letti singoli" width="800" height="1000" loading="lazy">
+                  <img src="assets/foto/stanza-due-letti.jpg" srcset="assets/foto/stanza-due-letti-800.jpg 800w, assets/foto/stanza-due-letti.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza con due letti singoli" width="1400" height="1050" loading="lazy">
                 </span>
               </span>
             </figure>
@@ -271,11 +331,10 @@
             <a class="rimando" href="#richiesta" data-scegli="due-letti">Chiedi per questa stanza <svg class="segno" aria-hidden="true"><use href="#i-freccia"/></svg></a>
           </li>
           <li class="stanza">
-            <figure class="foto" style="--formato:4/5">
+            <figure class="foto" style="--formato:4/3">
               <span class="foto__lastra">
                 <span class="foto__vista">
-                  <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>stanza-matrimoniale.jpg<i>Stanza matrimoniale</i></span>
-                  <img src="assets/foto/stanza-matrimoniale.jpg" alt="La stanza matrimoniale" width="800" height="1000" loading="lazy">
+                  <img src="assets/foto/stanza-matrimoniale.jpg" srcset="assets/foto/stanza-matrimoniale-800.jpg 800w, assets/foto/stanza-matrimoniale.jpg 1400w" sizes="(min-width: 45rem) 28vw, 78vw" alt="La stanza matrimoniale" width="1400" height="1050" loading="lazy">
                 </span>
               </span>
             </figure>
@@ -310,8 +369,7 @@
         <figure class="foto" style="--formato:4/3">
           <span class="foto__lastra">
             <span class="foto__vista">
-              <span class="foto__nota" aria-hidden="true"><b>Fotografia</b>colazione.jpg<i>La tavola della colazione</i></span>
-              <img src="assets/foto/colazione.jpg" alt="La tavola apparecchiata per la colazione" width="1200" height="900" loading="lazy">
+              <img src="assets/foto/colazione.jpg" srcset="assets/foto/colazione-800.jpg 800w, assets/foto/colazione.jpg 1400w" sizes="(min-width: 45rem) 45vw, 92vw" alt="La cucina con il tavolo e le tazze della colazione" width="1400" height="1050" loading="lazy">
             </span>
           </span>
         </figure>
@@ -336,6 +394,15 @@
           <p class="occhiello">Dove siamo</p>
           <h2>A Ciano di Zocca, tra Modena e Bologna.</h2>
         </header>
+
+        <figure class="foto foto--larga" style="--formato:16/9">
+          <span class="foto__lastra">
+            <span class="foto__vista">
+              <img src="assets/foto/colline.jpg" srcset="assets/foto/colline-800.jpg 800w, assets/foto/colline.jpg 1600w" sizes="(min-width: 68.75rem) 68vw, 92vw" alt="L’ingresso della villa, con le colline sullo sfondo" width="1600" height="900" loading="lazy">
+            </span>
+          </span>
+          <figcaption>L’ingresso, con le colline intorno</figcaption>
+        </figure>
 
         <div class="dove__griglia">
           <div class="dove__arrivo">
@@ -439,9 +506,16 @@
   </main>
 </div>
 
+<!-- Visore: la foto toccata si apre grande. -->
+<dialog class="visore" id="visore" aria-label="Fotografia ingrandita">
+  <form method="dialog"><button class="visore__chiudi" type="submit">Chiudi</button></form>
+  <img id="visore-foto" alt="">
+  <p id="visore-testo"></p>
+</dialog>
+
 <!-- Barra delle azioni: solo su telefono e tablet, sempre a portata di pollice. -->
 <div class="barra-azioni">
-  <a class="pulsante pulsante--pieno" href="#richiesta">Chiedi disponibilità</a>
+  <a class="pulsante" href="#richiesta">Chiedi disponibilità</a>
   <a class="tondo" href="tel:+393381505566" aria-label="Chiama il 338 150 5566"><svg aria-hidden="true"><use href="#i-telefono"/></svg></a>
 </div>
 

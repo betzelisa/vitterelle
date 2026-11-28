@@ -1,17 +1,25 @@
 FOTOGRAFIE
 
-Mettete qui le foto con questi nomi esatti: la pagina le mostra da sola,
-senza toccare il codice. Finché un file manca, al suo posto resta una
-cornice vuota con il nome atteso.
+Le foto in questa cartella sono generate da quelle in "originali" con:
 
-  villa.jpg                 quadrata, almeno 1200 x 1200   (apertura, ritaglio tondo)
-  salone.jpg                orizzontale 3:2, 1600 x 1067
-  giardino.jpg              verticale 4:5, 1200 x 1500
-  stanza-terrazzo.jpg       verticale 4:5, 1200 x 1500
-  stanza-due-letti.jpg      verticale 4:5, 1200 x 1500
-  stanza-matrimoniale.jpg   verticale 4:5, 1200 x 1500
-  colazione.jpg             orizzontale 4:3, 1600 x 1200
+    python3 strumenti/prepara-foto.py     (servono Python 3, Pillow e numpy)
 
-Le foto vengono ritagliate al centro per riempire la cornice: tenete il
-soggetto lontano dai bordi. Per villa.jpg il soggetto va al centro, perché
-il ritaglio è tondo. JPG compressi intorno a 200-300 KB l'uno.
+Lo script toglie il bordo arrotondato degli screenshot, ritaglia ogni foto
+nel suo formato, la ridimensiona e applica a tutte la stessa correzione
+leggera: bilancio del bianco, luce, saturazione e un contrasto morbido che
+porta i neri verso il marrone e i bianchi verso l'avorio. Così foto fatte
+in momenti e con luci diverse stanno bene insieme e accanto alla palette.
+
+Per ogni foto escono due file: <nome>.jpg e <nome>-800.jpg (per i telefoni).
+
+Per cambiare una foto: mettete il nuovo originale in "originali", aggiornate
+la riga corrispondente nell'elenco FOTO in cima allo script (file, formato,
+punto da tenere al centro) e rilanciatelo. Per una correzione più o meno
+marcata, i valori sono subito sotto l'elenco.
+
+  villa                   tonda, in apertura
+  salone, salotto         La casa
+  facciata, giardino, salone-2, cucina, bagno, stanza-matrimoniale-2   galleria
+  stanza-terrazzo, stanza-due-letti, stanza-matrimoniale               Le stanze
+  colazione               La colazione
+  colline                 Dove siamo

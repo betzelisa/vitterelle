@@ -23,6 +23,33 @@
     }
   });
 
+  /* ── Visore: la foto toccata si apre grande ──────────────────── */
+
+  const visore = uno('#visore');
+  if (visore && typeof visore.showModal === 'function') {
+    const grande = uno('#visore-foto');
+    const testo = uno('#visore-testo');
+    const apriFoto = (img) => {
+      const didascalia = uno('figcaption', img.closest('.foto'));
+      grande.src = img.getAttribute('src');
+      grande.alt = img.alt;
+      testo.textContent = didascalia ? didascalia.textContent : img.alt;
+      visore.showModal();
+    };
+    tutti('.foto:not(.foto--oblo) img').forEach((img) => {
+      img.closest('.foto').classList.add('foto--apribile');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Ingrandisci: ${img.alt}`);
+      img.addEventListener('click', () => apriFoto(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apriFoto(img); }
+      });
+    });
+    /* Un tocco fuori dalla foto chiude. */
+    visore.addEventListener('click', (e) => { if (e.target === visore) visore.close(); });
+  }
+
   /* ── 2. Menu ─────────────────────────────────────────────────── */
 
   const apri = uno('.fianco__apri');
