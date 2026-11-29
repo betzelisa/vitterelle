@@ -1,0 +1,10 @@
+// Configurazione per Cloudflare (Workers, solo file statici).
+// La cartella _site la crea strumenti/pubblica.sh.
+{
+  "name": "le-vitterelle",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page"
+  }
+}

@@ -17,6 +17,9 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
                         ritaglia-schermate.py: toglie bordi e scritte da una schermata
                         traduci.py e traduzioni.py: generano le pagine in tedesco e inglese
                         imposta-dominio.py: scrive nel sito l'indirizzo definitivo
+                        pubblica.sh: prepara la cartella da mettere online
+    404.html            pagina per gli indirizzi che non esistono
+    wrangler.jsonc, _headers   configurazione di Cloudflare
     robots.txt          indicazioni per i motori di ricerca
 
 ## Scelte di progetto
@@ -38,6 +41,21 @@ HTML, CSS e JavaScript senza dipendenze né passaggi di build: si apre `index.ht
 - **Movimento**: nessuna animazione di scorrimento. L'unico movimento è la tinta che
   va a registro al passaggio del puntatore.
 - **Brand**: palette Lino, Bellota Text, timbro mai sotto i 160 px, simbolo mai sotto i 48.
+
+## Pubblicazione (Cloudflare)
+
+Il sito si pubblica da questo repository. A ogni modifica caricata, Cloudflare lancia
+
+    bash strumenti/pubblica.sh
+
+che prepara la cartella `_site` con i soli file da mettere online (restano fuori gli
+originali delle foto, gli strumenti e queste note), e poi la pubblica.
+
+- `wrangler.jsonc`: dice a Cloudflare di pubblicare `_site` e di usare `404.html`
+  per gli indirizzi che non esistono.
+- `_headers`: tempi di conservazione nel browser per caratteri e immagini.
+- Se si usa Cloudflare Pages al posto di Workers: comando di build
+  `bash strumenti/pubblica.sh`, cartella di output `_site`.
 
 ## Lingue
 
