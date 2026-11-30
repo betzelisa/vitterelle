@@ -19,7 +19,7 @@ USCITA = RADICE / "assets" / "foto"
 
 # nome finale: (originale, formato larghezza/altezza, centro x, centro y, lato lungo in px[, ingrandimento])
 FOTO = {
-    "villa": ("IMG_0282.jpg", 1 / 1, 0.27, 0.44, 1200, 1.22),
+    "villa": ("IMG_0283.jpg", 1 / 1, 0.38, 0.40, 1200, 1.2),
     "colline": ("IMG_0282.jpg", 16 / 9, 0.50, 0.50, 1600),
     "rampa": ("IMG_0281.jpg", 4 / 3, 0.42, 0.50, 1400),
     "salone": ("IMG_0286.jpg", 3 / 2, 0.50, 0.55, 1400),
@@ -31,7 +31,7 @@ FOTO = {
     "stanza-matrimoniale": ("IMG_0267.jpg", 4 / 3, 0.50, 0.50, 1400),
     "colazione": ("IMG_0273.jpg", 4 / 3, 0.50, 0.50, 1400),
     "facciata": ("IMG_0280.jpg", 4 / 3, 0.50, 0.45, 1400),
-    "villa-giardino": ("IMG_0283.jpg", 4 / 3, 0.50, 0.50, 1400),
+    "villa-cancello": ("IMG_0282.jpg", 4 / 3, 0.30, 0.50, 1400),
     "gazebo": ("IMG_0278.jpg", 4 / 3, 0.50, 0.50, 1400),
     "portico": ("IMG_0279.jpg", 4 / 3, 0.52, 0.50, 1400),
     "bagno": ("IMG_0269.jpg", 4 / 3, 0.50, 0.50, 1400),

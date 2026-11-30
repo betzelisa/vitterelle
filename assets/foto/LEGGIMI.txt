@@ -25,7 +25,7 @@ va ridotto alla sola foto:
 
   villa                   tonda, in apertura
   salone, cucina, giardino                                             La casa
-  facciata, villa-giardino, gazebo, portico, salotto, bagno            galleria
+  facciata, villa-cancello, gazebo, portico, salotto, bagno            galleria
   rampa                   Accessibilità
   stanza-terrazzo, stanza-due-letti, stanza-matrimoniale               Le stanze
   colazione               La colazione
