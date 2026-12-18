@@ -993,6 +993,36 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   .riquadro .pulsante, .dove__arrivo .pulsante { white-space: normal; text-align: center; }
 }
 
+/* ───────── Telefono: apertura e caratteri ─────────
+   Solo sotto i 720 px: tablet e desktop restano come sono.
+   La foto tonda sale in cima, più piccola, a destra come sul desktop,
+   così la prima schermata mostra tutta l'apertura senza tagli.
+   Titoli e testi scendono di un gradino. */
+
+@media (max-width: 44.99rem) {
+  body { font-size: 1.0625rem; }
+  h1 { font-size: 2.125rem; line-height: 1.08; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.375rem; }
+  .attacco { font-size: 1.0625rem; line-height: 1.55; }
+
+  .apertura__griglia { gap: 1.5rem; padding-top: 1.5rem; }
+  .apertura__testo { gap: 1.125rem; }
+  .apertura .foto--oblo {
+    order: -1;
+    justify-self: end;
+    /* Più piccola sui telefoni bassi, perché resti spazio per titolo e pulsante. */
+    width: min(58vw, 34svh, 15rem);
+    padding: .625rem;
+  }
+  .apertura .foto--oblo .foto__lastra::after { inset: -.625rem; }
+  .apertura .foto--oblo .foto__lastra::before { transform: translate(.625rem, .7rem); }
+
+  .azioni { gap: .75rem 1.25rem; margin-top: .25rem; }
+  .azioni .pulsante { padding-inline: 1.25rem; letter-spacing: .13em; }
+  .azioni .rimando { font-size: .9375rem; }
+}
+
 /* ───────── Da 720 px ───────── */
 
 @media (min-width: 45rem) {
