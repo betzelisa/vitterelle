@@ -153,16 +153,29 @@
     sezioni.forEach((s) => osserva.observe(s));
   }
 
-  /* ── Barra delle azioni: visibile solo quando non c'è già un modo di chiedere ── */
+  /* ── Barra delle azioni: compare appena si scorre, sparisce sul modulo e sul piede ── */
 
   if ('IntersectionObserver' in window) {
-    const zone = [uno('.apertura .azioni'), uno('#richiesta'), uno('.piede')].filter(Boolean);
+    const zone = [uno('#richiesta'), uno('.piede')].filter(Boolean);
     const viste = new Set();
+    let scorsa = false;
+    const aggiornaBarra = () => radice.classList.toggle('barra-visibile', scorsa && viste.size === 0);
     const guarda = new IntersectionObserver((eventi) => {
       eventi.forEach((e) => (e.isIntersecting ? viste.add(e.target) : viste.delete(e.target)));
-      radice.classList.toggle('barra-visibile', viste.size === 0);
+      aggiornaBarra();
     });
     zone.forEach((z) => guarda.observe(z));
+    /* "Ha cominciato a scorrere": oltre un decimo dello schermo (almeno 60 px). */
+    let inAttesa = false;
+    const controllaScorrimento = () => {
+      inAttesa = false;
+      const ora = window.scrollY > Math.max(60, window.innerHeight * 0.1);
+      if (ora !== scorsa) { scorsa = ora; aggiornaBarra(); }
+    };
+    window.addEventListener('scroll', () => {
+      if (!inAttesa) { inAttesa = true; window.requestAnimationFrame(controllaScorrimento); }
+    }, { passive: true });
+    controllaScorrimento();
   } else {
     radice.classList.add('barra-visibile');
   }

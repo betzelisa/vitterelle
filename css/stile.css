@@ -925,8 +925,8 @@ input[type="date"].casella::-webkit-date-and-time-value { text-align: left; }
 .piede__colonne a { display: inline-block; padding-block: .1875rem; }
 
 /* ───────── Barra delle azioni (telefono e tablet) ─────────
-   Compare quando il pulsante dell'apertura esce dallo schermo e si
-   toglie sul modulo e sul piede, per non coprirli. */
+   Compare appena si comincia a scorrere e si toglie sul modulo e sul
+   piede, per non coprirli. Sale dal basso in un attimo. */
 
 .barra-azioni {
   position: fixed;
@@ -942,8 +942,16 @@ input[type="date"].casella::-webkit-date-and-time-value { text-align: left; }
   background: var(--avorio);
 }
 .barra-azioni .pulsante { flex: 1; }
-.js .barra-azioni { display: none; }
-.js.barra-visibile .barra-azioni { display: flex; }
+.js .barra-azioni {
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform .22s ease-out, visibility 0s linear .22s;
+}
+.js.barra-visibile .barra-azioni {
+  visibility: visible;
+  transform: none;
+  transition: transform .22s ease-out, visibility 0s;
+}
 html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
 
 .tondo {
@@ -995,7 +1003,7 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
 
 /* ───────── Telefono: apertura e caratteri ─────────
    Solo sotto i 720 px: tablet e desktop restano come sono.
-   La foto tonda sale in cima, più piccola, a destra come sul desktop,
+   La foto tonda sale in cima, più piccola e centrata,
    così la prima schermata mostra tutta l'apertura senza tagli.
    Titoli e testi scendono di un gradino. */
 
@@ -1010,7 +1018,7 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   .apertura__testo { gap: 1.125rem; }
   .apertura .foto--oblo {
     order: -1;
-    justify-self: end;
+    justify-self: center;
     /* Più piccola sui telefoni bassi, perché resti spazio per titolo e pulsante. */
     width: min(58vw, 34svh, 15rem);
     padding: .625rem;
