@@ -68,6 +68,10 @@ riscrive `de/index.html` e `en/index.html` con le traduzioni di `strumenti/tradu
 manca la traduzione, lo script si ferma e dice quale. I testi scritti dal JavaScript
 (messaggio della richiesta, avvisi) sono in cima a `js/sito.js`.
 
+Se il browser del visitatore preferisce un'altra delle tre lingue, in cima alla pagina compare
+una riga che porta alla versione giusta. Non c'è passaggio automatico (Google lo sconsiglia);
+dopo una scelta la riga non ricompare.
+
 ## Motori di ricerca
 
 - Titolo e descrizione della pagina puntano su: bed & breakfast, Zocca, Modena e Bologna,

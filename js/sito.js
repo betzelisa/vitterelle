@@ -113,6 +113,51 @@
     visore.addEventListener('click', (e) => { if (e.target === visore) visore.close(); });
   }
 
+  /* ── Avviso di lingua ─────────────────────────────────────────
+     Se il browser preferisce un'altra delle tre lingue del sito, in cima
+     compare una riga, scritta in quella lingua, che porta alla versione
+     giusta. Nessun passaggio automatico. Dopo una scelta (avviso usato,
+     chiuso o cambio lingua dal menu) non ricompare più. */
+
+  const AVVISI = {
+    it: { testo: 'Questa pagina è disponibile anche in italiano.', link: 'Vai alla versione italiana', chiudi: 'Chiudi' },
+    de: { testo: 'Diese Seite gibt es auch auf Deutsch.', link: 'Zur deutschen Version', chiudi: 'Schließen' },
+    en: { testo: 'This page is also available in English.', link: 'Go to the English version', chiudi: 'Close' },
+  };
+  const CHIAVE_LINGUA = 'vitterelle-lingua-scelta';
+  const ricordaScelta = () => { try { window.localStorage.setItem(CHIAVE_LINGUA, '1'); } catch { /* memoria non disponibile */ } };
+  const giaScelta = () => { try { return window.localStorage.getItem(CHIAVE_LINGUA) === '1'; } catch { return false; } };
+
+  tutti('.lingue a').forEach((a) => a.addEventListener('click', ricordaScelta));
+
+  const preferita = (navigator.languages || [navigator.language || ''])
+    .map((l) => String(l).slice(0, 2).toLowerCase())
+    .find((l) => l in AVVISI);
+  const versione = preferita && uno(`.lingue a[hreflang="${preferita}"]`);
+  const contenuto = uno('#contenuto');
+
+  if (preferita && preferita !== radice.lang && versione && contenuto && !giaScelta()) {
+    const t = AVVISI[preferita];
+    const avviso = document.createElement('aside');
+    avviso.className = 'avviso-lingua';
+    avviso.lang = preferita;
+    avviso.innerHTML = `
+      <div class="dentro">
+        <p></p>
+        <a class="rimando" hreflang="${preferita}"></a>
+        <button type="button" class="avviso-lingua__chiudi">×</button>
+      </div>`;
+    uno('p', avviso).textContent = t.testo;
+    const link = uno('a', avviso);
+    link.href = versione.getAttribute('href');
+    link.textContent = `${t.link} →`;
+    link.addEventListener('click', ricordaScelta);
+    const chiudi = uno('button', avviso);
+    chiudi.setAttribute('aria-label', t.chiudi);
+    chiudi.addEventListener('click', () => { ricordaScelta(); avviso.remove(); });
+    contenuto.prepend(avviso);
+  }
+
   /* ── 2. Menu ─────────────────────────────────────────────────── */
 
   const apri = uno('.fianco__apri');

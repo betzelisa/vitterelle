@@ -754,6 +754,42 @@ a.conto__voce:hover { text-decoration-color: currentColor; }
 .domanda[open] summary::after { content: "\2212"; background: var(--miele); font-weight: 400; }
 .domanda p { max-width: 36rem; padding: 0 3.25rem 1.5rem 0; text-wrap: pretty; }
 
+/* ───────── Avviso di lingua ─────────
+   Riga sottile in cima al contenuto, creata dallo script solo quando
+   il browser preferisce un'altra lingua del sito. */
+
+.avviso-lingua { background: var(--miele); }
+.avviso-lingua .dentro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding-block: .375rem;
+  padding-right: calc(var(--gronda) + 3rem);
+  position: relative;
+}
+.avviso-lingua p { font-size: .9375rem; line-height: 1.4; }
+.avviso-lingua .rimando { min-height: 2.25rem; font-size: .9375rem; text-decoration-color: var(--marrone); }
+.avviso-lingua__chiudi {
+  position: absolute;
+  top: 50%;
+  right: var(--gronda);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  margin-right: -.5rem;
+  padding: 0 0 .1em;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.avviso-lingua__chiudi:hover { background: rgba(74, 56, 43, .08); }
+
 /* ───────── Lingue ───────── */
 
 .lingue { display: flex; gap: .375rem; margin-top: 1.5rem; }
