@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /assets/foto/originali/
 Disallow: /strumenti/
+
+Sitemap: https://levitterelle.it/sitemap.xml
