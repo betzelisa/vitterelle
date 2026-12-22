@@ -103,5 +103,4 @@ Nel codice sono segnati con `DA VERIFICARE` o `DA COMPLETARE`:
 - chi accoglie gli ospiti;
 - come sono divisi i due bagni tra le stanze;
 - che il numero di telefono risponda su WhatsApp;
-- dettagli di accessibilità (misure delle porte, dotazioni dei bagni), se si vogliono indicare;
-- CIN nel piede della pagina.
+- dettagli di accessibilità (misure delle porte, dotazioni dei bagni), se si vogliono indicare.

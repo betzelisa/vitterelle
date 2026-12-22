@@ -1143,6 +1143,31 @@ html:not(.js) .piede__dentro { padding-bottom: 6.5rem; }
   html:not(.js) .piede__dentro { padding-bottom: 2rem; }
   section { scroll-margin-top: 0; }
   .biglietto { top: 2.5rem; }
+
+  /* Se proprio non ci sta (schermi molto bassi) si scorre, con una barra discreta. */
+  .fianco { scrollbar-width: thin; scrollbar-color: var(--filo-forte) transparent; }
+}
+
+/* Fianco sugli schermi bassi (portatili): spazi più stretti, così tutto sta
+   nell'altezza della finestra e non compare la barra di scorrimento.
+   Il timbro non scende sotto i 160 px, la misura minima della brand identity. */
+@media (min-width: 68.75rem) and (max-height: 50rem) {
+  .fianco, html:not(.js) .fianco { padding: 2rem 3rem 1.5rem; }
+  .fianco__timbro { width: 10rem; height: 10rem; }
+  .fianco__menu, html:not(.js) .fianco__menu { margin-top: 1.75rem; }
+  .indice a { padding-block: .3125rem; }
+  .fianco .lingue { margin-top: .75rem; }
+  .fianco__piede { gap: .875rem; padding-top: 1.25rem; }
+}
+@media (min-width: 68.75rem) and (max-height: 42rem) {
+  .fianco, html:not(.js) .fianco { padding: 1rem 3rem .875rem; }
+  .fianco__menu, html:not(.js) .fianco__menu { margin-top: 1rem; }
+  .indice a { min-height: 0; padding-block: .1875rem; }
+  .fianco .lingue { margin-top: .5rem; }
+  .fianco .lingue a { min-width: 2.25rem; min-height: 2.25rem; }
+  .fianco__piede { gap: .625rem; padding-top: .75rem; }
+  .fianco__piede .pulsante { min-height: 2.5rem; padding-block: .5rem; }
+  .fianco__contatti { font-size: .875rem; line-height: 1.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {

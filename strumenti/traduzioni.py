@@ -333,7 +333,7 @@ TESTI = [
     ("Contatti", "Kontakt", "Contact"),
     ("Prenotazioni", "Buchungen", "Bookings"),
     ("Richiesta di disponibilità", "Verfügbarkeitsanfrage", "Availability enquiry"),
-    ("Le Vitterelle Bed &amp; Breakfast · CIN [da inserire]", "Le Vitterelle Bed &amp; Breakfast · CIN [noch einzutragen]", "Le Vitterelle Bed &amp; Breakfast · CIN [to be added]"),
+    ("Le Vitterelle Bed &amp; Breakfast · CIN IT036047C13TCX2MSJ", "Le Vitterelle Bed &amp; Breakfast · CIN IT036047C13TCX2MSJ", "Le Vitterelle Bed &amp; Breakfast · CIN IT036047C13TCX2MSJ"),
 ]
 
 # Testi che restano uguali in tutte le lingue: nomi, numeri, indirizzi.
